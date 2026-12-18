@@ -464,7 +464,7 @@ function wed(p){p.r=2;p.m-=300;p.l+=30;p.h+=10;let s=`${stars(p.t)}${fn(p.t)}と
 function land(p){
   const t=BOARD[p.p];if(/[1235E]/.test(t)&&ASK[age(p.p)])p.q=age(p.p);
   switch(t){
-  case 'P':{const s=pay(p);const kid=p.j<0&&!p.u;ev(p,'pay',kid?'おこづかい日':'給料日',(isV(p)&&!p.rt?`給料ルーレット${p.vr}×${vunit(p)}万円（${VENT[p.rk|0]}）。`:'')+`${kid?'おこづかい':'手取り'}${s}万円`+(p.o===2?'（家賃-50万円込み）':'')+(p.m-s<0?'（借金の利息10%込み）':''));break}
+  case 'P':{const s=pay(p);const kid=p.j<0&&!p.u;ev(p,'pay',kid?'おこづかい日（全員ストップ）':'給料日（全員ストップ）',(isV(p)&&!p.rt?`給料ルーレット${p.vr}×${vunit(p)}万円（${VENT[p.rk|0]}）。`:'')+`${kid?'おこづかい':'手取り'}${s}万円`+(p.o===2?'（家賃-50万円込み）':'')+(p.m-s<0?'（借金の利息10%込み）':''));break}
   case 'Y':drawCard(p,SEGOF(p.p)==='T'?TOKY:MON,'money');break;
   case 'K':{const ok=SHOP.map((x,i)=>i).filter(i=>!SHOP[i][5]||SHOP[i][5](p));const js=[];while(js.length<3&&js.length<ok.length){const i=pick(ok);if(!js.includes(i))js.push(i)}
     ev(p,'shop','ショッピングモール',`所持金は${yen(p.m)}。何か買う？（借金してでも買えます）`);setPd(p,'shop','何を買う？',[...js.map(i=>`${SHOP[i][0]}（-${SHOP[i][1]}万円）${SHOP[i][4]?'・'+SHOP[i][4]:''}`),'何も買わない'],{j:js});break}
@@ -550,7 +550,7 @@ function exam(p,xp){const rs=xp.map(i=>{const pc=upct(p,i),fi=Math.random()<.15?
 function cityFx(p,k,pre){let x=pre;if(k===0){p.ct=1;x+='チャンスもお金も誘惑も多い東京コースへ。';if(p.r>0){p.l-=10;x+=`${sn(p.t)}とは遠距離に…`}else if(crush(p)){p.a=Math.max(0,p.a-1);x+=`${sn(p.t)}とは離ればなれに…`}ev(p,'tokyo','上京！',x)}else{p.ct=2;p.h+=5;x+='家族の近くで、安定の新潟コースへ。';if(p.r>0){p.l+=10;x+=`${sn(p.t)}と同じ街で過ごせる`}else if(crush(p)){p.a=Math.min(amx(p.t),p.a+1);x+=`${sn(p.t)}も地元に残る！`}ev(p,'niigata','新潟に残る',x);checkFull(p)}}
 function doSpin(p){if(p.rw){p.rw=0;diffWrap(p,()=>{p.h-=2;ev(p,'school','予備校の1年',`朝から晩まで自習室。スロットを2回回せる！`)});p.ws=2;p.rw2=1;p.xe=1;post(p);if(!S.pd)nextTurn();return}
   const n=roll(),f=p.p,a0=age(p.p,p),gf=SEGOF(f)==='A'?grd(f):9;let paid=0;
-  for(let k=0;k<n;k++){p.p=nx(p.p,p);const t=BOARD[p.p];if(t==='E'||/\d/.test(t))break;if(t==='P'&&k<n-1)paid+=pay(p)}
+  for(let k=0;k<n;k++){p.p=nx(p.p,p);const t=BOARD[p.p];if(t==='E'||t==='P'||/\d/.test(t))break}
   if(paid)log(`${p.n}：給料日を通過 ${paid>=0?'+':''}${paid}万円`);
   S.sp={q:++S.sq,i:S.pl.indexOf(p),n,f,t:p.p,y:paid};
   diffWrap(p,()=>land(p));if(gf<=3&&(SEGOF(p.p)!=='A'||grd(p.p)>=4))transferCheck(p);p.ws=1;if(p.r===0&&!p.sg&&/[JMLWBFTNKG]/.test(BOARD[p.p])&&keeps(p).some(x=>x[1]>=Math.ceil(amx(x[0])*.4)))p.cf=1;const a1=age(p.p,p);if(p.j>=0&&!p.rt&&p.p<BOARD.indexOf('5')&&[32,42,52,62].some(x=>a0<x&&a1>=x))p.pg=1;post(p);if(!S.pd)nextTurn()}
