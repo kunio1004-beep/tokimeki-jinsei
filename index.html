@@ -210,7 +210,8 @@ const cneed=(t,a)=>6-Math.round(5*a/amx(t));
 function cpct(p,t,a){const cb=Math.floor((p.cm|0)/15);let ok=0;for(let n=1;n<=6;n++)if(n+cb>=cneed(t,a))ok++;return Math.round(ok/6*100)}
 const sn=i=>CAND[i]?CAND[i][0]:'あの人', fn=i=>CAND[i]?CAND[i][1]+CAND[i][0]:'あの人';
 const JOBS=[['医者',400,1,0,'r'],['弁護士',350,1,0,'b'],['商社勤め',300,1,-5,'b','t'],['ITエンジニア',250,1,0,'r'],['研究者',200,1,10,'r'],['アナウンサー',280,1,5,'b','t'],['外資系コンサル',380,1,-10,'b','t'],['ベンチャー起業家',0,0,0,'','t'],['インフルエンサー',0,0,5,'','t'],['売れないバンドマン',60,0,25,'','t'],['公務員',200,0,5],['学校の先生',210,1,15,'','n'],['市役所職員',190,0,10,'','n'],['地元の銀行員',230,0,0,'','n'],['米農家',150,0,15,'','n'],['料理人',180,0,10],['保育士',160,0,15],['営業職',220,0,-5],['フリーター',120,0,-5,'x']];
-const RNDJ={'ベンチャー起業家':()=>roll()*roll()*28,'インフルエンサー':()=>roll()*80};
+const VENT=['社員3人のベンチャー','社員10人の会社','社員30人の会社','社員100人の会社','上場企業','社員1000人の大企業','業界トップ企業'],isV=p=>p.j>=0&&JOBS[p.j][0]==='ベンチャー起業家',vunit=p=>200+50*(p.rk|0);
+const RNDJ={'ベンチャー起業家':p=>{const n=roll();p.vr=n;return n*vunit(p)},'インフルエンサー':()=>roll()*80};
 const rnd=n=>Math.floor(Math.random()*n), roll=()=>1+rnd(6), pick=a=>a[rnd(a.length)];
 const crush=p=>p.r===0&&p.t>=0;
 
@@ -437,7 +438,7 @@ function ev(p,k,t,x){S.ev={q:++S.eq,i:S.pl.indexOf(p),k,t,x};log(`${p.n}：${t}`
 function setPd(p,k,x,o,extra){if(S.pd)return;S.pd=Object.assign({i:S.pl.indexOf(p),k,x,o},extra||{})}
 function apply(p,e){e=Object.assign({},e);p.g=Math.max(0,(p.g|0)+(e.g||0));p.m+=e.m||0;p.h+=e.h||0;p.l+=e.l||0;p.x+=e.x||0;if(e.a&&crush(p))p.a=Math.max(0,Math.min(amx(p.t),p.a+e.a))}
 function checkFull(p){if(crush(p)&&p.a>=amx(p.t))setPd(p,'confess',`${fn(p.t)}への好感度がMAX！告白する？`,['告白する','まだ様子を見る'])}
-function pay(p){let s=(p.r===2?HHI[star(p.t)]:0)+(p.j<0?(p.u?10:30):(RNDJ[JOBS[p.j][0]]?RNDJ[JOBS[p.j][0]]()+(p.s-JOBS[p.j][1]):p.s));if(p.o===2)s-=50;if(p.m<0)s-=Math.ceil(-p.m*0.1);p.m+=s;return s}
+function pay(p){let s=(p.r===2?HHI[star(p.t)]:0)+(p.j<0?(p.u?10:30):(RNDJ[JOBS[p.j][0]]?RNDJ[JOBS[p.j][0]](p)+(p.s-JOBS[p.j][1]):p.s));if(p.o===2)s-=50;if(p.m<0)s-=Math.ceil(-p.m*0.1);p.m+=s;return s}
 function drawCard(p,deck,k){const c=pick(deck.filter(c=>!c[3]||c[3](p)));if(Math.abs(c[2].m||0)>=300)life(p,c[0]);if(c[0]==='子ども誕生'){life(p,'子どもが生まれる');apply(p,c[2]);ev(p,k,c[0],c[1]+' お祝い：'+transfer(p,10));return}apply(p,c[2]);let x=fmt(p,c[1]);if(c[4])x+=' '+c[4](p);ev(p,k,fmt(p,c[0]),x);checkFull(p)}
 function meet(p){
   if(p.sg){p.h+=3;return '素敵な人とすれ違った。でも今は独身を謳歌中'}
@@ -463,7 +464,7 @@ function wed(p){p.r=2;p.m-=300;p.l+=30;p.h+=10;let s=`${stars(p.t)}${fn(p.t)}と
 function land(p){
   const t=BOARD[p.p];if(/[1235E]/.test(t)&&ASK[age(p.p)])p.q=age(p.p);
   switch(t){
-  case 'P':{const s=pay(p);const kid=p.j<0&&!p.u;ev(p,'pay',kid?'おこづかい日':'給料日',`${kid?'おこづかい':'手取り'}${s}万円`+(p.o===2?'（家賃-50万円込み）':'')+(p.m-s<0?'（借金の利息10%込み）':''));break}
+  case 'P':{const s=pay(p);const kid=p.j<0&&!p.u;ev(p,'pay',kid?'おこづかい日':'給料日',(isV(p)&&!p.rt?`給料ルーレット${p.vr}×${vunit(p)}万円（${VENT[p.rk|0]}）。`:'')+`${kid?'おこづかい':'手取り'}${s}万円`+(p.o===2?'（家賃-50万円込み）':'')+(p.m-s<0?'（借金の利息10%込み）':''));break}
   case 'Y':drawCard(p,SEGOF(p.p)==='T'?TOKY:MON,'money');break;
   case 'K':{const ok=SHOP.map((x,i)=>i).filter(i=>!SHOP[i][5]||SHOP[i][5](p));const js=[];while(js.length<3&&js.length<ok.length){const i=pick(ok);if(!js.includes(i))js.push(i)}
     ev(p,'shop','ショッピングモール',`所持金は${yen(p.m)}。何か買う？（借金してでも買えます）`);setPd(p,'shop','何を買う？',[...js.map(i=>`${SHOP[i][0]}（-${SHOP[i][1]}万円）${SHOP[i][4]?'・'+SHOP[i][4]:''}`),'何も買わない'],{j:js});break}
@@ -500,14 +501,16 @@ function land(p){
     else{ev(p,'stop','結婚の分かれ道','まわりが次々と結婚していく…');setPd(p,'single','どうする？',['独身を謳歌する（幸せ+20）','婚活に本気を出す（出会い＋好感度+2）'])}
     break;
   case '4':ev(p,'stop','住まいの分かれ道','そろそろ落ち着く場所を決めよう');setPd(p,'house','どうする？',['家を買う（-3000万円・最後に3000万円の資産）','賃貸で身軽に（幸せ+10・給料日に家賃-50万円）']);break;
-  case '5':{const b=p.j>=0?Math.max(100,p.s*3):50;p.m+=b;ev(p,'stop','定年退職',`退職金${b}万円。お疲れさまでした！`);setPd(p,'retire','老後をどう過ごす？',['田舎でスローライフ（幸せ+30）','世界一周旅行（-500万円）','老後に起業（一発勝負）']);break}
+  case '5':{const b=p.j>=0?Math.max(100,p.s*3):50;p.m+=b;p.rt=1;ev(p,'stop','定年退職',`退職金${b}万円。お疲れさまでした！`);setPd(p,'retire','老後をどう過ごす？',['田舎でスローライフ（幸せ+30）','世界一周旅行（-500万円）','老後に起業（一発勝負）']);break}
   case 'E':{p.d=++S.fin;const b=[40,25,15,10,5,0][p.d-1]||0;p.h+=b;let x=`${p.d}番目に到着。幸せ+${b}`;if(p.st){const n=roll(),g=p.st*n*65;p.m+=g;x+=`。株${p.st}口を売って+${g}万円`;p.st=0}if(p.m<0){p.h-=20;x+='。借金が残って幸せ-20'}ev(p,'goal','ゴール！',x);break}
   }}
 function diffWrap(p,f){const b=[p.m,p.h,p.l,p.a,p.g|0,p.cm|0],q=S.eq;f();if(S.ev&&S.ev.q>q&&S.ev.i===S.pl.indexOf(p))S.ev.d=[p.m-b[0],p.h-b[1],p.l-b[2],p.a-b[3],Math.round(((p.g|0)-b[4])*6)/10,(p.cm|0)-b[5]]}
 function nextTurn(){const n=S.pl.length;for(let k=1;k<=n;k++){const j=(S.tu+k)%n;if(!S.pl[j].d){S.tu=j;return}}S.ph='end';log('全員ゴール！結果発表')}
-const RANKS=['平社員','主任','係長','課長','部長','役員','社長'];
-function promo(p){const hs=!p.u&&p.un<0,n=roll()+Math.floor((p.cm|0)/15)+(hs?1:0)+Math.max(0,Math.floor((mydev(p)-50)/10));const up=n<=3?0:n<=5?1:n<=7?2:3,f=p.rk|0;p.rk=Math.min(6,f+up);const gain=(p.rk-f)*30;p.s+=gain;
-  S.pr={q:++S.lq,i:S.pl.indexOf(p),f,t:p.rk,n};const nm=JOBS[p.j][0]==='フリーター'?['バイト','バイトリーダー','時間帯責任者','店長代理','店長','エリア長','オーナー']:RANKS;
+const RANKS=['平社員','主任','係長','課長','部長','役員','社長'],FRK=['バイト','バイトリーダー','時間帯責任者','店長代理','店長','エリア長','オーナー'];
+const rkN=p=>p.j<0?RANKS:isV(p)?VENT:JOBS[p.j][0]==='フリーター'?FRK:RANKS;
+function promo(p){if(isV(p)){const n=roll(),f=p.rk|0,up=f<6&&n>=4?1:0;p.rk=f+up;S.pr={q:++S.lq,i:S.pl.indexOf(p),f,t:p.rk,n,v:1};if(up){p.h+=5;ev(p,'life','会社が大きくなった！',`会社の規模ガチャ ${n}。${VENT[f]} → ${VENT[p.rk]}。給料ルーレットが×${vunit(p)}万円に`)}else{p.h-=3;ev(p,'black','会社は現状維持…',`会社の規模ガチャ ${n}（4以上で成長）。${VENT[f]}のまま`)}return}
+  const hs=!p.u&&p.un<0,n=roll()+Math.floor((p.cm|0)/15)+(hs?1:0)+Math.max(0,Math.floor((mydev(p)-50)/10));const up=n<=3?0:n<=5?1:n<=7?2:3,f=p.rk|0;p.rk=Math.min(6,f+up);const gain=(p.rk-f)*30;p.s+=gain;
+  S.pr={q:++S.lq,i:S.pl.indexOf(p),f,t:p.rk,n};const nm=rkN(p);
   if(up){p.h+=5*up;ev(p,'life',`${nm[p.rk]}に昇進！`,`役職ガチャ ${n}（コミュ力${hs?'・高卒の叩き上げ+1':''}込み）。${nm[f]} → ${nm[p.rk]}。給料+${gain}万円`)}else{p.h-=5;ev(p,'black','昇進見送り…',`役職ガチャ ${n}。${nm[f]}のまま。後輩に抜かれた`)}}
 function whoAsk(p,nx){const L=[...(p.r===1?[[p.t,0]]:[]),...keeps(p)];ev(p,nx==='gift'?'gift':'date',nx==='gift'?'プレゼントを贈る':'デートのチャンス','誰と過ごす？ 同性の友達と遊ぶのもあり');setPd(p,'who','誰と過ごす？',[...L.map(x=>p.r===1&&x[0]===p.t?`恋人の${sn(x[0])}`:`${sn(x[0])}（好感度${x[1]}）`),'同性の友達と遊ぶ（幸福度）'],{j:L.map(x=>x[0]),nx})}
 function dateAsk(p){const tg=LK[p.t],good=DSP.map((d,i)=>i).filter(i=>DSP[i][1]===tg),bad=DSP.map((d,i)=>i).filter(i=>DSP[i][1]!==tg),o=[pick(good)];while(o.length<3){const i=pick(bad);if(!o.includes(i))o.push(i)}o.sort(()=>Math.random()-.5);setPd(p,'date',`${sn(p.t)}をどこに誘う？`,o.map(i=>DSP[i][0]),{j:o},true)}
@@ -522,7 +525,7 @@ function startJobs(p){const rt=p.ct===2?'n':'t';const pool=JOBS.map((j,i)=>i).fi
 function transferCheck(p){const L=[...(p.r===1?[[p.t,0]]:[]),...keeps(p)],gone=L.filter(()=>Math.random()<.1).map(x=>x[0]);if(!gone.length)return;
   gone.forEach(t=>{if(p.r===1&&p.t===t){p.r=0;p.l-=10;p.t=-1;p.a=0;const nx=(p.ks||[]).shift();if(nx){p.t=nx[0];p.a=nx[1]}}else dropKeep(p,t);life(p,`${sn(t)}が転校していった`)});p.h-=5*gone.length;
   S.tr={q:++S.lq,i:S.pl.indexOf(p),t:gone};log(`${p.n}：前期課程修了式。${gone.map(sn).join('・')}がレベルの高い他校へ転校…`)}
-function post(p){if(S.pd)return;if(p.cf){p.cf=0;const ks=keeps(p).filter(x=>x[1]>=Math.ceil(amx(x[0])*.4));if(ks.length&&p.r===0){setPd(p,'cfx','告白のチャンス！',[...ks.map(x=>`${stars(x[0])}${sn(x[0])}に告白（好感度${x[1]}/${amx(x[0])}・成功率${cpct(p,x[0],x[1])}%）`),'今はしない'],{j:ks.map(x=>x[0])});return}}if(p.ws){p.ws--;setPd(p,'slot','能力スロット'+(p.rw2?'（予備校）':''),['回す！']);return}if(p.xe){p.xe=0;startPick(p);return}if(p.pg){p.pg=0;setPd(p,'promo','役職ガチャ（10年に一度の昇進チャンス）',['役職ガチャを回す'])}}
+function post(p){if(S.pd)return;if(p.cf){p.cf=0;const ks=keeps(p).filter(x=>x[1]>=Math.ceil(amx(x[0])*.4));if(ks.length&&p.r===0){setPd(p,'cfx','告白のチャンス！',[...ks.map(x=>`${stars(x[0])}${sn(x[0])}に告白（好感度${x[1]}/${amx(x[0])}・成功率${cpct(p,x[0],x[1])}%）`),'今はしない'],{j:ks.map(x=>x[0])});return}}if(p.ws){p.ws--;setPd(p,'slot','能力スロット'+(p.rw2?'（予備校）':''),['回す！']);return}if(p.xe){p.xe=0;startPick(p);return}if(p.pg&&p.rt)p.pg=0;if(p.pg){p.pg=0;setPd(p,'promo',isV(p)?'会社の規模ガチャ（10年に一度）':'役職ガチャ（10年に一度の昇進チャンス）',[isV(p)?'規模ガチャを回す':'役職ガチャを回す'])}}
 function startPick(p){setPd(p,'cityx','東京の大学か、新潟の大学か',['東京の大学を受ける（受かれば学費と生活費-600万円）','新潟の大学を受ける（受かれば学費-300万円）'])}
 function offer(p,c){const L=UNIS.map((u,i)=>i).filter(i=>UNIS[i][2]===c).sort((a,b)=>udev(p,b)-udev(p,a)),d=mydev(p);const o=[];
   const up=L.filter(i=>udev(p,i)>d+1.5),mid=L.slice().sort((a,b)=>Math.abs(udev(p,a)-d)-Math.abs(udev(p,b)-d)),dn=L.filter(i=>udev(p,i)<d-2.5);
@@ -538,7 +541,7 @@ function spinSlot(p){const SQ=p.j>=0?SQ_JOB:SQ_SCH,cat=ccat(p),seq=[];const b=[m
 function exScore(me,u,r){const [i,pc,ok,n]=r,q=Math.min(.995,Math.max(.005,(n+.5)/100));let v=Math.round((me-3.2*Math.log(q/(1-q)))*10)/10;if(ok&&v<u)v=u;if(!ok&&v>=u)v=Math.round((u-.1)*10)/10;return Math.max(25,Math.min(85,v))}
 function jobExam(p,xp){const rs=xp.map(j=>{const pc=jpct(p,j),n=Math.floor(Math.random()*100);const r=[j,pc,n<pc?1:0,n];r.push(exScore(jpow(p),jline(j),r));return r});S.ex={q:++S.lq,i:S.pl.indexOf(p),r:rs,j:1};
   const ok=rs.filter(r=>r[2]).map(r=>r[0]);const txt=rs.map(r=>`${JOBS[r[0]][0]} ${r[2]?'内定':'不採用'}（評価${r[4]}／ライン${jline(r[0])}）`).join('、');
-  if(ok.length){p.h+=3*ok.length;ev(p,'stop',ok.length===rs.length?'全部内定！':`${ok.length}社から内定！`,txt);setPd(p,'job','どの仕事に就く？',ok.map(i=>`${JOBS[i][0]}（給料 ${JOBS[i][1]||(JOBS[i][0]==='ベンチャー起業家'?'30〜1000':'80〜480')}万円）`),{j:ok})}
+  if(ok.length){p.h+=3*ok.length;ev(p,'stop',ok.length===rs.length?'全部内定！':`${ok.length}社から内定！`,txt);setPd(p,'job','どの仕事に就く？',ok.map(i=>`${JOBS[i][0]}（給料 ${JOBS[i][1]||(JOBS[i][0]==='ベンチャー起業家'?'ルーレット×200':'80〜480')}万円）`),{j:ok})}
   else{const j=JOBS.findIndex(x=>x[0]==='フリーター');p.j=j;p.s=JOBS[j][1];p.h-=10;ev(p,'black','全滅…フリーターに',txt+'。バイトを掛け持ちしながら生きていく（給料120万円）');life(p,'就活全滅、フリーターに')}}
 function exam(p,xp){const rs=xp.map(i=>{const pc=upct(p,i),fi=Math.random()<.15?4+rnd(5):0,d=mydev(p)+fi-udev(p,i),pc2=Math.max(2,Math.min(97,Math.round(100/(1+Math.exp(-d/3.2))))),n=Math.floor(Math.random()*100);const r=[i,pc,n<pc2?1:0,n];r.push(exScore(mydev(p)+fi,udev(p,i),r));r.push(fi);return r});S.ex={q:++S.lq,i:S.pl.indexOf(p),r:rs};
   const ok=rs.filter(r=>r[2]).map(r=>r[0]);const txt=rs.map(r=>`${UNIS[r[0]][0]} ${r[2]?'合格':'不合格'}（本番${r[4]}${r[5]?'🔥':''}／ライン${udev(p,r[0])}）`).join('、');
@@ -550,7 +553,7 @@ function doSpin(p){if(p.rw){p.rw=0;diffWrap(p,()=>{p.h-=2;ev(p,'school','予備�
   for(let k=0;k<n;k++){p.p=nx(p.p,p);const t=BOARD[p.p];if(t==='E'||/\d/.test(t))break;if(t==='P'&&k<n-1)paid+=pay(p)}
   if(paid)log(`${p.n}：給料日を通過 ${paid>=0?'+':''}${paid}万円`);
   S.sp={q:++S.sq,i:S.pl.indexOf(p),n,f,t:p.p,y:paid};
-  diffWrap(p,()=>land(p));if(gf<=3&&(SEGOF(p.p)!=='A'||grd(p.p)>=4))transferCheck(p);p.ws=1;if(p.r===0&&!p.sg&&/[JMLWBFTNKG]/.test(BOARD[p.p])&&keeps(p).some(x=>x[1]>=Math.ceil(amx(x[0])*.4)))p.cf=1;const a1=age(p.p,p);if(p.j>=0&&[32,42,52,62].some(x=>a0<x&&a1>=x))p.pg=1;post(p);if(!S.pd)nextTurn()}
+  diffWrap(p,()=>land(p));if(gf<=3&&(SEGOF(p.p)!=='A'||grd(p.p)>=4))transferCheck(p);p.ws=1;if(p.r===0&&!p.sg&&/[JMLWBFTNKG]/.test(BOARD[p.p])&&keeps(p).some(x=>x[1]>=Math.ceil(amx(x[0])*.4)))p.cf=1;const a1=age(p.p,p);if(p.j>=0&&!p.rt&&p.p<BOARD.indexOf('5')&&[32,42,52,62].some(x=>a0<x&&a1>=x))p.pg=1;post(p);if(!S.pd)nextTurn()}
 function choose(p,k){const pd=S.pd;S.pd=null;
   diffWrap(p,()=>{switch(pd.k){
   case 'ctype':{const c=k===2?10:pick(k===0?SPORTS:CULT);p.cl=c;p.h+=3;if(c===6)p.g+=3;ev(p,'school',k===2?'帰宅部に決定':`${CLUBS[c][0]}に入部！`,`${CLUBS[c][1]}。${['運動部','文化部','無所属'][k]}の6年間が始まる`);life(p,k===2?'帰宅部を選ぶ':`${CLUBS[c][0]}に入部`);break}
@@ -567,7 +570,7 @@ function choose(p,k){const pd=S.pd;S.pd=null;
   case 'enter':{const i=pd.j[k];p.un=i;const tk=UNIS[i][2]===1,c=tk?600:300;p.m-=c;life(p,`${UNIS[i][0]}に進学${p.rn?`（${p.rn}浪）`:''}`);cityFx(p,tk?0:1,`${UNIS[i][0]}に進学！学費と生活費で${c}万円。`);break}
   case 'fail':if(k===0&&p.rn<2){p.rn++;p.m-=100;p.h-=5;p.rw=1;ev(p,'stop',`浪人${p.rn}年目`,`予備校代-100万円。次の番は予備校でスロットを2回回して、もう一度受験する${p.rn===2?'（これがラストチャンス）':''}`);life(p,`浪人${p.rn}年目`)}else{p.u=0;p.m+=200;ev(p,'stop','就職する','受験はここまで。一足先に社会へ。貯金+200万円');life(p,'受験をやめて就職');setPd(p,'city','どこで働く？',['東京で働く','新潟で働く'])}break;
   case 'city':{const r=p.g>=40;let x='';if(k===0){p.ct=1;if(p.u){const c=r?400:600;p.m-=c;x=`学費と生活費で${c}万円${r?'（推薦で割引）':''}。`}x+='チャンスもお金も誘惑も多い東京コースへ。';if(p.r>0){p.l-=10;x+=`${sn(p.t)}とは遠距離に…`}else if(crush(p)){p.a=Math.max(0,p.a-1);x+=`${sn(p.t)}とは離ればなれに…`}ev(p,'tokyo','上京！',x)}else{p.ct=2;if(p.u){const c=r?150:300;p.m-=c;x=`学費${c}万円${r?'（推薦で割引）':''}。`}p.h+=5;x+='家族の近くで、安定の新潟コースへ。';if(p.r>0){p.l+=10;x+=`${sn(p.t)}と同じ街で過ごせる`}else if(crush(p)){p.a=Math.min(amx(p.t),p.a+1);x+=`${sn(p.t)}も地元に残る！`}ev(p,'niigata','新潟に残る',x);checkFull(p)}if(!p.u&&p.j<0)startJobs(p);break}
-  case 'job':{const j=pd.j[k];p.j=j;p.s=JOBS[j][1];p.h+=JOBS[j][3];let bx='';if(p.ct===1&&p.s>0){p.s+=30;bx='（東京の給料+30万円）'}else if(p.ct===2){p.h+=10;bx='（地元就職で家族も安心、幸せ+10）'}ev(p,'stop',`${JOBS[j][0]}になった`,(JOBS[j][1]?`給料日ごとに${p.s}万円`:`給料はルーレット次第（${JOBS[j][0]==='ベンチャー起業家'?'30〜1000':'80〜480'}万円）`)+bx);break}
+  case 'job':{const j=pd.j[k];p.j=j;p.s=JOBS[j][1];p.h+=JOBS[j][3];let bx='';if(p.ct===1&&p.s>0){p.s+=30;bx='（東京の給料+30万円）'}else if(p.ct===2){p.h+=10;bx='（地元就職で家族も安心、幸せ+10）'}ev(p,'stop',`${JOBS[j][0]}になった`,(JOBS[j][1]?`給料日ごとに${p.s}万円`:`給料はルーレット次第（${JOBS[j][0]==='ベンチャー起業家'?'ルーレット×200':'80〜480'}万円）`)+bx);break}
   case 'switch':if(k<pd.j.length){const old=pd.j[k];dropKeep(p,old);if(p.r===0&&p.t<0){p.t=pd.nt;p.a=pd.a0||1}else p.ks=[...(p.ks||[]),[pd.nt,pd.a0||1]];life(p,`${fn(pd.nt)}と出会う`);ev(p,'love','入れ替えた',`${sn(old)}とは疎遠に。${fn(pd.nt)}をキープに追加`)}else{p.h+=3;ev(p,'love','見送った','今のキープで十分')}break;
   case 'confess':if(k===0)confess(p);else log(`${p.n}：告白は見送り`);break;
   case 'propose':if(k===0){const n=roll();if(n>=3)wed(p);else{p.l-=5;ev(p,'conf','返事は保留',`ルーレット${n}。「もう少し考えさせて」…`)}}else log(`${p.n}：プロポーズは見送り`);break;
@@ -617,7 +620,7 @@ function hostAct(a,local){
   if(a.type==='say'){const p=S.pl.find(q=>q.c===c);const t=String(a.txt||'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,40);if(!p||!p.q)return;if(!t){p.q=0;broadcast();return}const L=LIFE[p.c]||(LIFE[p.c]={e:[],s:[]});L.s.push([p.q,t]);p.q=0;dirtyL.add(p.c);broadcast();return}
   if(a.type==='choose'){if(!S.pd||a.v!==S.v)return;const p=S.pl[S.pd.i];const k=a.k|0;if(!p||p.c!==c||k<0||k>=S.pd.o.length)return;choose(p,k);broadcast();return}
   if(!local)return;
-  if(a.type==='start'&&S.ph==='lobby'&&S.pl.length){for(let i=S.pl.length-1;i>0;i--){const j=rnd(i+1);[S.pl[i],S.pl[j]]=[S.pl[j],S.pl[i]]}const os=[0,1,2,3,4,5,6].sort(()=>Math.random()-.5);S.pl.forEach((p,i)=>{p.og=os[i%7];p.tr=rnd(TRAIT.length);const O=ORIG[p.og];p.m=300;LIFE[p.c]={e:[[12,`${O[0]}に生まれ、${TRAIT[p.tr][0]}に育つ`],[12,'村上中等教育学校に入学']],s:[]};dirtyL.add(p.c)});S.ph='play';S.tu=0;S.og=(S.og|0)+1;log(`ゲームスタート！最初は${S.pl[0].n}`);broadcast()}
+  if(a.type==='start'&&S.ph==='lobby'&&S.pl.length){for(let i=S.pl.length-1;i>0;i--){const j=rnd(i+1);[S.pl[i],S.pl[j]]=[S.pl[j],S.pl[i]]}const os=[0,1,2,3,4,5,6].sort(()=>Math.random()-.5);S.pl.forEach((p,i)=>{p.og=os[i%7];p.tr=rnd(TRAIT.length);const O=ORIG[p.og];p.m=O[1];LIFE[p.c]={e:[[12,`${O[0]}に生まれ、${TRAIT[p.tr][0]}に育つ`],[12,'村上中等教育学校に入学']],s:[]};dirtyL.add(p.c)});S.ph='play';S.tu=0;S.og=(S.og|0)+1;log(`ゲームスタート！最初は${S.pl[0].n}`);broadcast()}
   if(a.type==='kick'&&S.ph==='lobby'){S.pl=S.pl.filter(p=>p.c!==c);broadcast()}
   if(a.type==='quit'&&S.ph==='play'){S.pd=null;S.ph='end';log('ゲームを強制終了。ここまでの成績で結果発表！');broadcast()}
   if(a.type==='again'){S.pl=S.pl.map(p=>newPlayer(p.c,p.n,p.k,p.sx));Object.assign(S,{ph:'lobby',tu:0,sp:null,ev:null,pd:null,fin:0,lg:[]});for(const k in LIFE)delete LIFE[k];hostAct({type:'start',code},true);return;Object.assign(S,{ph:'play',tu:0,sp:null,ev:null,pd:null,fin:0,lg:[]});log('もう一度、人生をやり直そう！');broadcast()}
@@ -792,7 +795,7 @@ function drawAction(){
   if(S.ph==='end'){A.innerHTML=`<h2>結果発表！</h2><div class="row"><button class="pri" id="resBtn">順位を見る</button>${isHost?'<button class="ghost" id="againBtn">もう一度遊ぶ</button>':''}</div>`;$('resBtn').onclick=showEnd;const ag=$('againBtn');if(ag)ag.onclick=()=>{$('endOv').hidden=true;act({type:'again'})};return}
   const cur=S.pl[S.tu];if(!cur){A.innerHTML='';return}
   if(anim){const ap=animP||cur;A.innerHTML=`<h2>${esc(ap.n)}の番</h2><p>${S.sp&&S.sp.q===shown.sp&&hopping?'ルーレット中…':'結果を見ています…'}</p>`;return}
-  if(S.pd){const p=S.pl[S.pd.i];if(p&&mine(p.c)){const pk=S.pd.k==='pick',sl=S.pd.k==='slot';if(S.pd.k==='promo')A.innerHTML=`<h2>${esc(p.n)}：${esc(S.pd.x)}</h2><p>いまの役職：<b>${esc(RANKS[p.rk|0])}</b>。コミュ力と偏差値が高いほど上がりやすい。</p><button class="spin" data-k="0" ${busyAct?'disabled':''}>役職ガチャを回す</button>`;else if(S.pd.k==='apply')A.innerHTML=`<h2>${esc(p.n)}：エントリーした${S.pd.o.length}社</h2><p>就活力 <b>${jpow(p)}</b>${p.un>=0?`（${esc(UNIS[p.un][0])}卒＋偏差値＋コミュ力）`:'（高卒・偏差値＋コミュ力）'}。内定ラインを超えれば内定です。</p><div class="opts unis">${S.pd.o.map(j=>`<div class="uc">${jobLabel(p,j)}</div>`).join('')}</div><button class="spin" data-k="0" ${busyAct?'disabled':''}>選考を受ける！</button>`;else if(pk)A.innerHTML=`<h2>${esc(p.n)}：受験する3校</h2><p>偏差値 <b>${mydev(p)}</b>（${p.u===2?'理系':'文系'}）で受けられる大学です。合格率は河合塾の偏差値を参考にした目安。</p><div class="opts unis">${S.pd.o.map(i=>`<div class="uc">${uniLabel(p,i)}</div>`).join('')}</div><button class="spin" data-k="0" ${busyAct?'disabled':''}>3校を受験する！</button>`;else 
+  if(S.pd){const p=S.pl[S.pd.i];if(p&&mine(p.c)){const pk=S.pd.k==='pick',sl=S.pd.k==='slot';if(S.pd.k==='promo')A.innerHTML=`<h2>${esc(p.n)}：${esc(S.pd.x)}</h2><p>${isV(p)?`いまの会社：<b>${esc(VENT[p.rk|0])}</b>。ルーレット4以上で会社が大きくなり、給料ルーレットの倍率が+50万円。`:`いまの役職：<b>${esc(rkN(p)[p.rk|0])}</b>。コミュ力と偏差値が高いほど上がりやすい。`}</p><button class="spin" data-k="0" ${busyAct?'disabled':''}>役職ガチャを回す</button>`;else if(S.pd.k==='apply')A.innerHTML=`<h2>${esc(p.n)}：エントリーした${S.pd.o.length}社</h2><p>就活力 <b>${jpow(p)}</b>${p.un>=0?`（${esc(UNIS[p.un][0])}卒＋偏差値＋コミュ力）`:'（高卒・偏差値＋コミュ力）'}。内定ラインを超えれば内定です。</p><div class="opts unis">${S.pd.o.map(j=>`<div class="uc">${jobLabel(p,j)}</div>`).join('')}</div><button class="spin" data-k="0" ${busyAct?'disabled':''}>選考を受ける！</button>`;else if(pk)A.innerHTML=`<h2>${esc(p.n)}：受験する3校</h2><p>偏差値 <b>${mydev(p)}</b>（${p.u===2?'理系':'文系'}）で受けられる大学です。合格率は河合塾の偏差値を参考にした目安。</p><div class="opts unis">${S.pd.o.map(i=>`<div class="uc">${uniLabel(p,i)}</div>`).join('')}</div><button class="spin" data-k="0" ${busyAct?'disabled':''}>3校を受験する！</button>`;else 
       if(sl)A.innerHTML=`<h2>${esc(p.n)}：${esc(S.pd.x)}</h2><p>${p.j>=0?'就職後はコミュ力だけが伸びる':'学力3マス・コミュ力3マス'}。赤・金・虹マスでRUSH！ 偏差値 <b>${mydev(p)}</b>／コミュ力 <b>${p.cm|0}</b></p><button class="spin" data-k="0" ${busyAct?'disabled':''}>回す！</button>`;
       else A.innerHTML=`<h2>${esc(p.n)}：${esc(S.pd.x)}</h2>${pk?`<p>偏差値 <b>${mydev(p)}</b>（${p.u===2?'理系':'文系'}）。${S.pd.xp.length?'受ける大学：'+S.pd.xp.map(i=>esc(UNIS[i][0])).join('・'):'合格率は河合塾の偏差値を参考にした目安です'}</p>`:''}<div class="opts${pk?' unis':''}">${S.pd.o.map((o,k)=>`<button data-k="${k}" ${busyAct?'disabled':''}>${pk?uniLabel(p,o):esc(o)}</button>`).join('')}</div><div class="row"><button class="ghost" data-k="${rnd(S.pd.o.length)}" ${busyAct?'disabled':''}>おまかせ（運命に任せる）</button></div>`;
       A.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>act({type:'choose',cid:p.c,k:+b.dataset.k,v:S.v}))}
@@ -826,8 +829,8 @@ async function runAnims(){if(anim)return;anim=true;
 let rot=0;
 async function trAnim(tr){const p=S.pl[tr.i];if(!p)return;render();const o=$('trOv');for(const t of tr.t){const C=$('trChar');C.innerHTML=girlSvg(HAIR[t]);C.classList.remove('go');void C.getBBox();C.classList.add('go');
   $('trTxt').innerHTML=`${esc(sn(t))}が転校することに…<small>レベルの高い他校を受験して合格したらしい。「またね、${esc(p.n)}！」</small>`;o.classList.remove('flash');void o.offsetWidth;o.classList.add('flash');o.hidden=false;se('black');await sleep(3800)}o.hidden=true}
-async function promoAnim(pr){const p=S.pl[pr.i];if(!p)return;render();$('sq6').hidden=true;$('reels').hidden=false;const nm=p.j>=0&&JOBS[p.j][0]==='フリーター'?['バイト','バイトリーダー','時間帯責任者','店長代理','店長','エリア長','オーナー']:RANKS;
-  $('swho').textContent=p.n+'の役職ガチャ';const rs=[...document.querySelectorAll('.reel')];$('sres').innerHTML='';rs.forEach(r=>r.className='reel spin');$('slotOv').hidden=false;let t=0;const iv=setInterval(()=>{rs.forEach((r,k)=>r.textContent=1+((t+k*2)%6));t++;se('tick',t%4)},70);
+async function promoAnim(pr){const p=S.pl[pr.i];if(!p)return;render();$('sq6').hidden=true;$('reels').hidden=false;const nm=rkN(p);
+  $('swho').textContent=p.n+(pr.v?'の会社の規模ガチャ':'の役職ガチャ');const rs=[...document.querySelectorAll('.reel')];$('sres').innerHTML='';rs.forEach(r=>r.className='reel spin');$('slotOv').hidden=false;let t=0;const iv=setInterval(()=>{rs.forEach((r,k)=>r.textContent=1+((t+k*2)%6));t++;se('tick',t%4)},70);
   await sleep(900);clearInterval(iv);rs.forEach(r=>r.className='reel');rs[0].textContent='';rs[2].textContent='';rs[1].textContent=pr.n;se('step',1);
   $('sres').innerHTML=`<div class="tot">${esc(nm[pr.f])}</div>`;await sleep(500);for(let k=pr.f+1;k<=pr.t;k++){$('sres').innerHTML=`<div class="sum">↑ <b>${esc(nm[k])}</b></div>`;se('ding');await sleep(500)}
   if(pr.t>pr.f)se(pr.t-pr.f>=2?'fanfare':'bells');else{$('sres').innerHTML=`<div class="sum">${esc(nm[pr.f])}のまま…</div>`;se('fail')}await sleep(1200);$('slotOv').hidden=true}
@@ -876,7 +879,7 @@ function drawSay(){const B=$('sayBox');if(!S||S.ph==='lobby'){B.hidden=true;sayK
   const send=t=>{act({type:'say',cid:p.c,txt:t||'',skip:t?0:1})};$('sayBtn').onclick=()=>send($('sayIn').value.trim());$('sayIn').onkeydown=e=>{if(e.key==='Enter')send(e.target.value.trim())};$('sayAuto').onclick=()=>send(pick(AUTO))}
 let originShown='';
 function showOrigins(){if(!S||S.ph!=='play'||originShown===S.h+S.og||S.sp||anim)return;originShown=S.h+S.og;const o=$('evOv');
-  o.innerHTML=`<div class="lob res"><h1>生まれガチャ</h1><p class="lead">生まれる家と性格は選べない。それでも人生は一度きり。</p>${S.pl.map(p=>{const O=ORIG[p.og],T=TRAIT[p.tr];return O&&T?`<div class="rk"><span class="tok" style="background:${COLORS[p.k]}"></span><div><b>${esc(p.n)}</b>：${O[0]}・<b>${T[0]}</b><div class="rel">${O[3]}。${T[1]}。<br>※家と性格は物語だけ。能力・所持金はみんな同じ（${p.m}万円）からスタート</div></div><span></span></div>`:''}).join('')}<div class="row"><button class="pri" id="orClose">人生をはじめる</button></div></div>`;o.hidden=false;$('orClose').onclick=()=>o.hidden=true;se('love')}
+  o.innerHTML=`<div class="lob res"><h1>生まれガチャ</h1><p class="lead">生まれる家と性格は選べない。それでも人生は一度きり。</p>${S.pl.map(p=>{const O=ORIG[p.og],T=TRAIT[p.tr];return O&&T?`<div class="rk"><span class="tok" style="background:${COLORS[p.k]}"></span><div><b>${esc(p.n)}</b>：${O[0]}・<b>${T[0]}</b><div class="rel">${O[3]}。${T[1]}。<br>所持金${p.m}万円からスタート（家柄が効くのはここだけ。能力は全員同じ）</div></div><span></span></div>`:''}).join('')}<div class="row"><button class="pri" id="orClose">人生をはじめる</button></div></div>`;o.hidden=false;$('orClose').onclick=()=>o.hidden=true;se('love')}
 function lifeTitle(p){const sc=score(p),a=Math.round(sc.as/10),c=[[a,'成り上がりの人生'],[p.h,'笑って過ごした人生'],[p.l*2,'愛に生きた人生']].sort((x,y)=>y[0]-x[0])[0][1];return (p.ct===1?'東京で':p.ct===2?'新潟で':'')+c}
 async function review(){reviewing=true;renderHead();const ord=S.pl.slice().sort((a,b)=>(a.d||99)-(b.d||99));const o=$('endOv');let skip=false;
   for(const p of ord){if(skip)break;const L=LIFE[p.c]||{e:[],s:[]};const items=[...L.e.map(x=>[x[0],x[1],0]),...L.s.map(x=>[x[0],x[1],1])].sort((a,b)=>a[0]-b[0]||a[2]-b[2]);const O=ORIG[p.og],T=TRAIT[p.tr];
