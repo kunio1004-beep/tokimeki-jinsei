@@ -114,7 +114,7 @@ h3{margin:0 0 8px;font-size:17px}
 #exBar{position:relative;width:300px;height:22px;margin:22px auto 6px;background:#ffffff33;border-radius:11px}#exFill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:11px;background:#ffc93c}#exLine{position:absolute;top:-8px;bottom:-8px;width:4px;margin-left:-2px;background:#fff}#exLine span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap}#exWheel{width:210px;height:210px;border-radius:50%;margin:0 auto;position:relative;border:6px solid #fff;box-shadow:0 6px 18px #0006}
 #exNeedle{position:absolute;left:50%;top:50%;width:6px;height:96px;margin-left:-3px;background:#3a1748;border-radius:3px;transform-origin:50% 0;transform:rotate(180deg)}
 #exNeedle::after{content:"";position:absolute;left:-7px;top:-10px;width:20px;height:20px;border-radius:50%;background:#3a1748}
-#exPct{margin-top:8px;font-size:15px}#exStamp{font-size:44px;font-weight:900;min-height:56px;letter-spacing:.1em}#exStamp.ok{color:#ff2e6e;text-shadow:0 0 12px #fff}#exStamp.ng{color:#9aa}
+#exPct{margin-top:8px;font-size:15px}#exFire{min-height:26px;font-size:20px;font-weight:900;color:#ffb02e;text-shadow:0 0 10px #ff4d00}#exStamp{font-size:44px;font-weight:900;min-height:56px;letter-spacing:.1em}#exStamp.ok{color:#ff2e6e;text-shadow:0 0 12px #fff}#exStamp.ng{color:#9aa}
 #exList{font-size:14px;line-height:1.7}
 #wheel{width:min(280px,70vw);height:auto;transition:transform 1.4s cubic-bezier(.15,.7,.2,1)}
 #wnum{font-size:64px;font-weight:900;line-height:1;height:70px}
@@ -159,7 +159,7 @@ label{font-size:14px;font-weight:700;display:block;margin:12px 0 4px}
 
 <div class="ov" id="wheelOv" hidden><div id="wheelBox"><div id="wwho"></div><svg id="wheel" viewBox="-110 -120 220 230"></svg><div id="wnum"></div></div></div>
 <div class="ov" id="slotOv" hidden><div id="slotBox"><div id="swho"></div><div id="reels"><div class="reel"></div><div class="reel"></div><div class="reel"></div></div><div id="sres"></div></div></div>
-<div class="ov" id="exOv" hidden><div id="exBox"><div id="exwho"></div><div id="exUni"></div><div id="exPct"></div><div id="exScore"><small>本番の偏差値</small><b id="exNum">--</b></div><div id="exBar"><div id="exFill"></div><div id="exLine"><span id="exLineT"></span></div></div><div id="exStamp"></div><div id="exList"></div></div></div>
+<div class="ov" id="exOv" hidden><div id="exBox"><div id="exwho"></div><div id="exUni"></div><div id="exPct"></div><div id="exFire"></div><div id="exScore"><small>本番の偏差値</small><b id="exNum">--</b></div><div id="exBar"><div id="exFill"></div><div id="exLine"><span id="exLineT"></span></div></div><div id="exStamp"></div><div id="exList"></div></div></div>
 <div class="ov" id="gfOv" hidden><div id="gfBox"><div id="gfHearts"></div><div id="gfBub"></div><svg id="gfGirl" viewBox="0 0 200 260"></svg><div id="gfTxt"></div></div></div>
 <div class="ov" id="evOv" hidden></div>
 <div class="ov" id="endOv" hidden></div>
@@ -180,16 +180,16 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const ON_CLAUDE=/(^|\.)claude\.ai$|claudeusercontent|claude\.site/.test(location.hostname)||location.protocol==='file:';const BASE=ON_CLAUDE?'https://claude.ai/artifact/THzV3zG1xvVqndyX2NMA6P':location.origin+location.pathname;
 const COLORS=['#ff2e6e','#2f7cf6','#f5a300','#0f9e88','#8e44ff','#ff6a2b'];
 const sp_=x=>x.split(' ').flatMap(t=>/\d/.test(t)?[t]:t.split(''));
-const SEG={A:sp_('S 6 JMJDJPJLJ 7 JMJKJDJPJLJ 1'),T:sp_('TYMTPKTY 2 PTYBDTKPLTYMPTB'),N:sp_('NWMNPDNW 2 PNWFDNPWLNFMPNW'),C:sp_('3 PFDKBWFPYLGBFC 4 PFBKWFYPDBFWLPFB 5 FWBYFLKWF E')};
-const BOARD=[...SEG.A,...SEG.T,...SEG.N,...SEG.C],IX1=SEG.A.length-1,T0=SEG.A.length,N0=T0+SEG.T.length,C0=N0+SEG.N.length,BV='6';
+const SEG={A:sp_('S 6 MJMDJPMLJ 7 JMJKMDJPJLM 1'),T:sp_('TYMTPKTY 2 PTDBDTKPLDYMPTB'),N:sp_('NWMNPDNW 2 PNDFDNPWLDFMPNW'),C:sp_('3 PDDKBWFPYLGBDC 4 PFBKDFYPDBFWLPDB 5 FWBYFLKWF E')};
+const BOARD=[...SEG.A,...SEG.T,...SEG.N,...SEG.C],IX1=SEG.A.length-1,T0=SEG.A.length,N0=T0+SEG.T.length,C0=N0+SEG.N.length,BV='7';
 const SEGOF=i=>i<T0?'A':i<N0?'T':i<C0?'N':'C';
 function nx(i,p){if(i===IX1)return p&&p.ct===2?N0:T0;if(i===N0-1||i===C0-1)return C0;return Math.min(BOARD.length-1,i+1)}
 const TI={S:['発','#ffc93c'],P:['給','#ffb400'],M:['出','#ff9ec0'],D:['デ','#ff7aa8'],G:['贈','#ff9d6b'],B:['!','#4a3b52','#fff'],W:['和','#7cc7ec'],L:['♥','#ff4f8b','#fff'],C:['告','#e0245e','#fff'],F:['生','#a98be6','#fff'],K:['店','#2bb3a3','#fff'],Y:['¥','#f2c200'],J:['学','#2f5fb3','#fff'],T:['都','#ff2e9a','#fff'],N:['潟','#3aa36b','#fff'],1:['コース'],6:['部活選び'],7:['44km'],2:['就職'],3:['結婚'],4:['住まい'],5:['定年'],E:['ゴール','#ffc93c']};
 const UNIS=[['東京大学',70,1],['早稲田大学',67.5,1],['慶應義塾大学',67.5,1],['上智大学',65,1],['明治大学',60,1],['青山学院大学',60,1],['中央大学',57.5,1],['法政大学',57.5,1],['東洋大学',52.5,1],['日本大学',50,1],['帝京大学',45,1],['新潟大学',52.5,2],['新潟県立大学',52.5,2],['長岡造形大学',45,2],['新潟薬科大学',42.5,2],['新潟医療福祉大学',42.5,2],['新潟国際情報大学',40,2]];
 const JLINE={'医者':66,'弁護士':65,'外資系コンサル':64,'アナウンサー':63,'商社勤め':62,'研究者':60,'ITエンジニア':55,'ベンチャー起業家':50,'インフルエンサー':52,'売れないバンドマン':38,'公務員':55,'学校の先生':54,'市役所職員':52,'地元の銀行員':54,'米農家':40,'料理人':44,'保育士':46,'営業職':45};
-function jline(j){return JLINE[JOBS[j][0]]||45}function jpow(p){const b=p.un>=0?UNIS[p.un][1]*.6+mydev(p)*.4:mydev(p)-5;return Math.round((b+(p.tr===4?2:0))*10)/10}
+function jline(j){return JLINE[JOBS[j][0]]||45}function jpow(p){const b=p.un>=0?UNIS[p.un][1]*.6+mydev(p)*.4:mydev(p)-3;return Math.round((b+(p.cm|0)*.12+(p.tr===4?2:0))*10)/10}
 function jpct(p,j){const d=jpow(p)-jline(j);return Math.max(3,Math.min(97,Math.round(100/(1+Math.exp(-d/3.2)))))}
-const RIKEI=1.5;function udev(p,i){return UNIS[i][1]+(p.u===2?RIKEI:0)}function mydev(p){return Math.round((34+(p.g|0)*.45)*10)/10}
+const RIKEI=1.5;function udev(p,i){return UNIS[i][1]+(p.u===2?RIKEI:0)}function mydev(p){return Math.round((34+(p.g|0)*.6)*10)/10}
 function upct(p,i){const d=mydev(p)-udev(p,i);return Math.max(2,Math.min(97,Math.round(100/(1+Math.exp(-d/3.2)))))}
 const KIND={pay:['給料日','#e0a800'],meet:['出会い','#ff6f9f'],date:['デート','#ff4f8b'],gift:['プレゼント','#ff8a50'],black:['ブラック','#4a3b52'],warm:['ほのぼの','#3aa0d0'],love:['恋の予感','#e0245e'],life:['人生','#8e6bd8'],conf:['告白','#c2185b'],stop:['分かれ道','#3a1748'],goal:['ゴール','#e0a800'],money:['お金','#c99700'],school:['学校','#2f5fb3'],tokyo:['東京','#ff2e9a'],niigata:['新潟','#3aa36b'],shop:['買い物','#1f9c8e']};
 const CAND=[['ミナト','同僚の'],['ハル','幼なじみの'],['レイ','アプリで出会った'],['ソラ','カフェ店員の'],['アオイ','先輩の'],['カイ','ジム仲間の'],['ユキ','図書館で会う'],['リク','合コンで隣の']];
@@ -200,7 +200,7 @@ const rnd=n=>Math.floor(Math.random()*n), roll=()=>1+rnd(6), pick=a=>a[rnd(a.len
 const crush=p=>p.r===0&&p.t>=0;
 
 const ORIG=[['鮭漁師の家',200,{h:5},'村上の海で働く親の背中を見て育った'],['老舗旅館の家',500,{},'お客さんの笑顔に囲まれて育った'],['共働きの会社員の家',300,{},'鍵っ子でたくましく育った'],['兼業農家の家',250,{h:5},'田んぼのにおいと一緒に育った'],['開業医の家',800,{g:10,h:-5},'「将来は医者に」と言われて育った'],['大家族の末っ子',150,{h:15},'7人きょうだいにもまれて育った'],['転勤族の家',300,{h:3},'転校続きで、人見知りしない子に育った']];
-const TRAIT=[['楽天家','幸せが減るときは半分ですむ'],['心配性','お金が減るときは半分ですむが、そのたび幸せが少し減る'],['恋に一直線','好感度が上がるときはさらに+1'],['勉強家','学力が上がるときはさらに+2'],['人たらし','恋のライバル対決で+2']];
+const TRAIT=[['楽天家','幸せが減るときは半分ですむ'],['心配性','お金が減るときは半分ですむが、そのたび幸せが少し減る'],['恋に一直線','好感度が上がるときはさらに+1'],['勉強家','偏差値が上がりやすい'],['人たらし','恋のライバル対決で+2']];
 const ASK={22:'22歳。社会に出る自分へひとこと',65:'65歳。働いた日々をふりかえってひとこと',85:'85歳。人生の最後に残すひとこと'};
 const AUTO=['なるようになる','まあ、悪くない','後悔はしていない','ここからが本番','ありがとう、みんな','もう一回やりたい','人生はルーレット'];
 const LIFE={};const dirtyL=new Set();
@@ -251,8 +251,8 @@ const LUV=[
 ['昔の手紙','引き出しから{t}の昔の手紙が出てきた',{l:10},p=>p.r===2],
 ['熟年離婚の危機','{t}が離婚届を用意していた！',{},p=>p.r===2,crisis]];
 const LIF=[
-['子ども誕生','家族が一人増えた！',{x:1,h:15,l:10,m:-100},p=>p.r===2&&p.x<3],
-['子ども誕生','家族が一人増えた！',{x:1,h:15,l:10,m:-100},p=>p.r===2&&p.x<3],
+['子ども誕生','家族が一人増えた！',{x:1,h:15,l:10,m:-100},p=>p.r===2&&p.x<3&&age(p.p,p)<=45],
+['子ども誕生','家族が一人増えた！',{x:1,h:15,l:10,m:-100},p=>p.r===2&&p.x<3&&age(p.p,p)<=45],
 ['お受験','子どもの受験。塾代はかさんだが合格！',{m:-200,h:10},p=>p.x>0],
 ['反抗期','子どもが反抗期。「うざい」の一言が刺さる',{h:-10},p=>p.x>0],
 ['義実家と温泉','義実家との温泉旅行。気をつかって疲れた',{h:-5,l:5},p=>p.r===2],
@@ -291,7 +291,7 @@ const MON=[
 const SHOP=[['新車',300,{h:15},'c','最後に100万円の資産'],['ブランドバッグ',100,{h:10}],['ペアリング',150,{l:15,a:2},null,'',p=>p.r>0||p.t>=0],['株（1口）',100,{},'s','値動きで増えたり減ったり'],['高級ディナー券',40,{l:5,a:1},null,'',p=>p.r>0||p.t>=0],['ゲーム機',30,{h:6}],['マッサージチェア',80,{h:8}],['金の延べ棒',200,{},'g','最後に250万円の資産']];
 function transfer(p,amt){let tot=0;S.pl.forEach(q=>{if(q!==p&&!q.d){q.m-=amt;tot+=amt}});p.m+=tot;return tot>=0?`みんなから合計${tot}万円`:`みんなに合計${-tot}万円`}
 const yen=m=>m<0?`借金${(-m).toLocaleString()}万円`:`${m.toLocaleString()}万円`;
-const CLUBS=[['陸上部','チャレンジウォークに強い'],['テニス部','先輩後輩の恋が多い'],['バドミントン部','大会で青春'],['ダンス部','六煌祭・六碧祭のステージで輝く'],['サッカー部','試合で応援が集まる'],['バスケ部','試合で応援が集まる'],['囲碁将棋部','学力が上がりやすい'],['マンガ部','六碧祭で作品が話題に'],['箏曲部','演奏会で拍手を浴びる'],['合奏部','みんなで音をひとつに']];const SPORTS=[0,1,2,3,4,5],CULT=[6,7,8,9];
+const CLUBS=[['陸上部','チャレンジウォークに強い'],['テニス部','先輩後輩の恋が多い'],['バドミントン部','大会で青春'],['ダンス部','六煌祭・六碧祭のステージで輝く'],['サッカー部','試合で応援が集まる'],['バスケ部','試合で応援が集まる'],['囲碁将棋部','偏差値が上がりやすい'],['マンガ部','六碧祭で作品が話題に'],['箏曲部','演奏会で拍手を浴びる'],['合奏部','みんなで音をひとつに']];const SPORTS=[0,1,2,3,4,5],CULT=[6,7,8,9];
 const gr=(...g)=>p=>g.includes(grd(p.p));
 const SCHOOLP=['同じクラスの','隣の席の','部活の先輩の','委員会で一緒の','図書室でよく会う','部活の後輩の','バス通学で一緒の','六碧祭の実行委員の'];
 const MSS=[
@@ -406,12 +406,14 @@ const NII=[
 ['お見合い','親戚の紹介でお見合い',{},p=>p.r===0,p=>meet(p)],
 ['親の手伝い','親の畑仕事を手伝ったらお米を1年分もらった',{m:20,h:5}]];
 const SPOTS=['水族館','夜景の見える観覧車','古い映画館','夏祭りの屋台','動物園','雨の日の美術館'];
+const LIKE=['ロマンチックな場所','にぎやかな場所','静かな場所','体を動かすこと'];const LK=[0,1,2,1,0,3,2,3];
+const DSP=[['夜景の見える観覧車',0],['水族館',0],['海辺の花火大会',0],['夏祭りの屋台',1],['カラオケ',1],['遊園地',1],['雨の日の美術館',2],['静かなブックカフェ',2],['古い映画館',2],['ボルダリング',3],['海でサップ',3],['朝日山ハイキング',3]];
 const GIFTS=['手編みのマフラー','手作りクッキー','小さな花束','ペアのマグカップ','ちょっといい腕時計'];
 
 /* ---------- host-side rules ---------- */
 let S=null;
-function newState(code){return {bv:BV,code,h:Math.random().toString(36).slice(2,8),v:0,ph:'lobby',pl:[],tu:0,sq:0,eq:0,lq:0,sp:null,sl:null,ex:null,gf:null,ev:null,pd:null,lg:[],fin:0}}
-function newPlayer(c,n,k){return {c,n,k,p:0,m:300,h:0,l:0,u:0,j:-1,s:0,t:-1,a:0,r:0,x:0,o:0,d:0,st:0,it:[],g:0,sc:1,ct:0,og:-1,tr:-1,q:0,cl:-1,cw:0,rn:0,rw:0,ws:0,xe:0,un:-1,zn:0}}
+function newState(code){return {bv:BV,code,h:Math.random().toString(36).slice(2,8),v:0,ph:'lobby',pl:[],tu:0,sq:0,eq:0,lq:0,sp:null,sl:null,ex:null,gf:null,pr:null,ev:null,pd:null,lg:[],fin:0}}
+function newPlayer(c,n,k){return {c,n,k,p:0,m:300,h:0,l:0,u:0,j:-1,s:0,t:-1,a:0,r:0,x:0,o:0,d:0,st:0,it:[],g:0,sc:1,ct:0,og:-1,tr:-1,q:0,cl:-1,cw:0,rn:0,rw:0,ws:0,xe:0,un:-1,zn:0,cm:0,rk:0,pg:0}}
 const fmt=(p,s)=>s.replace(/\{c\}/g,CLUBS[p.cl]?CLUBS[p.cl][0]:'部活').replace(/\{t\}/g,sn(p.t)).replace(/\{n\}/g,p.n);
 function log(s){S.lg.unshift(s);S.lg=S.lg.slice(0,7)}
 function ev(p,k,t,x){S.ev={q:++S.eq,i:S.pl.indexOf(p),k,t,x};log(`${p.n}：${t}`);if((['stop','conf','goal'].includes(k)||/^(上京！|新潟に残る)$/.test(t))&&!/チャンス|分かれ道|コース選択|就職活動|大学へ$|大学受験|で受験$|大学を受験|校合格|全部合格|全滅|内定！|浪人|就職する/.test(t))life(p,t)}
@@ -426,7 +428,7 @@ function meet(p){
   const pool=[0,1,2,3,4,5,6,7].filter(i=>!taken.has(i));const i=pick(pool.length?pool:[0,1,2,3,4,5,6,7]);
   let x;
   if(p.t===i){p.a=Math.min(5,p.a+1);x=`また${fn(i)}とばったり。好感度アップ`}
-  else if(p.t<0){p.t=i;p.a=1;const nm=SEGOF(p.p)==='A'?SCHOOLP[i]+sn(i):fn(i);life(p,`${nm}と出会う`);x=`${nm}と出会った！好感度ゲージが動き出す`}
+  else if(p.t<0){p.t=i;p.a=Math.min(4,1+Math.floor((p.cm|0)/20));const nm=SEGOF(p.p)==='A'?SCHOOLP[i]+sn(i):fn(i);life(p,`${nm}と出会う`);x=`${nm}と出会った！${p.a>1?`コミュ力で最初から好感度${p.a}。`:''}${sn(i)}は${LIKE[LK[i]]}が好きらしい`}
   else{setPd(p,'switch',`${fn(i)}と出会った。乗り換える？`,[`${sn(i)}に乗り換える`,`${sn(p.t)}一筋でいく`],{nt:i});return `${fn(i)}と出会った。心が揺れる…`}
   const rv=S.pl.filter(q=>q!==p&&q.r===0&&q.t===i);
   if(rv.length){x+=`。でも${rv.map(q=>q.n).join('、')}も${sn(i)}を狙っている。恋のライバル出現！`;log(`恋のライバル出現：${[p,...rv].map(q=>q.n).join(' vs ')}`)}
@@ -434,10 +436,10 @@ function meet(p){
 function win(p){life(p,`${fn(p.t)}と恋人になる`);S.gf={q:++S.lq,i:S.pl.indexOf(p),t:p.t};p.r=1;p.l+=20;p.h+=10;S.pl.forEach(o=>{if(o!==p&&o.r===0&&o.t===p.t){o.t=-1;o.a=0;o.h-=5}})}
 function confess(p){
   const rv=S.pl.filter(q=>q!==p&&q.r===0&&q.t===p.t&&!q.d&&q.a>0).sort((a,b)=>b.a-a.a)[0];const nm=fn(p.t);
-  if(rv){const x=roll()+p.a+(p.tr===4?2:0),y=roll()+rv.a+(rv.tr===4?2:0);let s=`恋のライバル対決！ ${p.n} ${x} 対 ${rv.n} ${y}。`;
+  if(rv){const x=roll()+p.a+Math.floor((p.cm|0)/15)+(p.tr===4?2:0),y=roll()+rv.a+Math.floor((rv.cm|0)/15)+(rv.tr===4?2:0);let s=`恋のライバル対決！ ${p.n} ${x} 対 ${rv.n} ${y}。`;
     if(x>=y){win(p);s+=`${nm}は${p.n}を選んだ！`;ev(p,'conf','ライバル対決に勝利',s)}else{rv.t=p.t;rv.a=5;win(rv);p.t=-1;p.a=0;p.h-=10;s+=`${nm}は${rv.n}を選んだ…`;ev(p,'conf','ライバル対決に敗北',s)}return}
-  const n=roll();
-  if(n>=6-p.a){win(p);ev(p,'conf','告白成功！',`ルーレット${n}。${nm}「よろしくお願いします」。二人は恋人に！`)}
+  const n=roll(),cb=Math.floor((p.cm|0)/15);
+  if(n+cb>=6-p.a){win(p);ev(p,'conf','告白成功！',`ルーレット${n}${cb?`＋コミュ力${cb}`:''}。${nm}「よろしくお願いします」。二人は恋人に！`)}
   else{p.a=Math.max(1,p.a-2);p.h-=5;ev(p,'conf','ごめんなさい',`ルーレット${n}。${nm}「友達でいたいな」…でもあきらめない`)}}
 function wed(p){p.r=2;p.m-=300;p.l+=30;p.h+=10;let s=`${fn(p.t)}と結婚！式に300万円。ご祝儀：${transfer(p,30)}。`;if(roll()===1){p.h-=10;s+='元恋人が式に乱入！それでも二人の愛は揺るがない'}ev(p,'stop','結婚おめでとう',s)}
 function land(p){
@@ -448,7 +450,7 @@ function land(p){
   case 'K':{const ok=SHOP.map((x,i)=>i).filter(i=>!SHOP[i][5]||SHOP[i][5](p));const js=[];while(js.length<3&&js.length<ok.length){const i=pick(ok);if(!js.includes(i))js.push(i)}
     ev(p,'shop','ショッピングモール',`所持金は${yen(p.m)}。何か買う？（借金してでも買えます）`);setPd(p,'shop','何を買う？',[...js.map(i=>`${SHOP[i][0]}（-${SHOP[i][1]}万円）${SHOP[i][4]?'・'+SHOP[i][4]:''}`),'何も買わない'],{j:js});break}
   case 'M':ev(p,'meet','出会い',meet(p));break;
-  case 'D':{const s=pick(SPOTS);if(crush(p)){p.a=Math.min(5,p.a+1);p.h+=3;p.m-=5;ev(p,'date','デート',`${fn(p.t)}と${s}へ。いい雰囲気！`)}else if(p.r>0){p.l+=8;p.m-=10;ev(p,'date','デート',`${sn(p.t)}と${s}へ。何年たっても楽しい`)}else{p.h+=3;ev(p,'date','ひとりデート',`ひとりで${s}へ。これはこれで良し`)}checkFull(p);break}
+  case 'D':{if(crush(p)||p.r>0){const tg=LK[p.t],good=DSP.map((d,i)=>i).filter(i=>DSP[i][1]===tg),bad=DSP.map((d,i)=>i).filter(i=>DSP[i][1]!==tg),o=[pick(good)];while(o.length<3){const i=pick(bad);if(!o.includes(i))o.push(i)}o.sort(()=>Math.random()-.5);ev(p,'date','デートの約束',`${sn(p.t)}をどこに誘う？ 好みは${LIKE[tg]}…だったはず`);setPd(p,'date',`${sn(p.t)}をどこに誘う？`,o.map(i=>DSP[i][0]),{j:o});break}const s=pick(SPOTS);if(crush(p)){p.a=Math.min(5,p.a+1);p.h+=3;p.m-=5;ev(p,'date','デート',`${fn(p.t)}と${s}へ。いい雰囲気！`)}else if(p.r>0){p.l+=8;p.m-=10;ev(p,'date','デート',`${sn(p.t)}と${s}へ。何年たっても楽しい`)}else{p.h+=3;ev(p,'date','ひとりデート',`ひとりで${s}へ。これはこれで良し`)}checkFull(p);break}
   case 'G':{const g=pick(GIFTS);if(crush(p)){p.m-=10;if(roll()>1){p.a=Math.min(5,p.a+2);ev(p,'gift','プレゼント',`${sn(p.t)}に${g}を贈った。喜んでくれた！`)}else{p.a=Math.max(0,p.a-1);ev(p,'gift','プレゼント',`${sn(p.t)}に${g}を贈った。…重かったかもしれない`)}}else if(p.r>0){p.m-=20;p.l+=10;ev(p,'gift','プレゼント',`${sn(p.t)}に${g}を贈った`)}else{p.m-=20;p.h+=8;ev(p,'gift','自分へのご褒美',`自分に${g}を買った`)}checkFull(p);break}
   case 'B':drawCard(p,BLK,'black');break;
   case 'W':drawCard(p,WRM,'warm');break;
@@ -471,9 +473,8 @@ function land(p){
     const rk=S.pl.filter(q=>q.cw).sort((a,b)=>b.cw-a.cw);x+=`。記録：${rk.map(q=>`${q.n} ${q.cw}km`).join('、')}`;
     if(rk[0]===p&&rk.length>1){p.h+=5;x+='（今のところトップ！幸せ+5）'}
     ev(p,'school','チャレンジウォーク',x);checkFull(p);break}
-  case '1':{ev(p,'stop','大学受験',`あなたの偏差値は${mydev(p)}（学力${p.g|0}）。文系か理系か、それとも就職か`);setPd(p,'uni','進路を選ぼう',['文系で受験（弁護士や商社など）',`理系で受験（医者やエンジニアなど・少しだけ難しい）`,'卒業してすぐ就職（+200万円）']);break}
-  case '2':{const rt=p.ct===2?'n':'t';const pool=JOBS.map((j,i)=>i).filter(i=>JOBS[i][4]!=='x'&&(!JOBS[i][2]||(p.u===1&&JOBS[i][4]==='b')||(p.u===2&&JOBS[i][4]==='r')||(JOBS[i][4]===''&&p.u>0))&&(!JOBS[i][5]||JOBS[i][5]===rt));const nb=0;const nj=3+(p.ct===1?1:0);const js=[];if(rt==='n'){const m=pool.filter(i=>['公務員','学校の先生','市役所職員'].includes(JOBS[i][0]));js.push(pick(m));if(m.length>1&&nj>3){const o=m.find(i=>i!==js[0]);js.push(o)}}while(js.length<nj&&js.length<pool.length){const i=pick(pool);if(!js.includes(i))js.push(i)}
-    ev(p,'stop','就職活動',`就活力${jpow(p)}${p.un>=0?`（${UNIS[p.un][0]}卒）`:''}。${js.length}社にエントリー${p.ct===1?'（東京は1社多い）':''}`);setPd(p,'apply','エントリーした会社',js);break}
+  case '1':{ev(p,'stop','大学受験',`あなたの偏差値は${mydev(p)}。文系か理系か、それとも就職か`);setPd(p,'uni','進路を選ぼう',['文系で受験（弁護士や商社など）',`理系で受験（医者やエンジニアなど・少しだけ難しい）`,'卒業してすぐ就職（+200万円）']);break}
+  case '2':{if(p.j>=0){const kk=JOBS[p.j][0]==='フリーター';p.s+=kk?20:40;p.h+=5;p.cm+=3;ev(p,'stop',kk?'バイト歴4年':'社会人4年目',kk?`大卒組が就活中、こっちはバイトリーダー。給料+20万円（${p.s}万円）`:`大卒組が就活中、こっちは現場で4年鍛えた先輩。給料+40万円（${p.s}万円）・コミュ力+3`);break}startJobs(p);break}
   case '3':
     if(p.r===1){ev(p,'stop','結婚の分かれ道',`${sn(p.t)}との将来を考える時が来た`);setPd(p,'marry','どうする？',['結婚する（式に-300万円）','恋人のままでいる'])}
     else if(p.r===2){p.l+=5;ev(p,'stop','結婚の分かれ道','すでに結婚済み。二人で記念写真を撮った')}
@@ -483,46 +484,59 @@ function land(p){
   case '5':{const b=p.j>=0?Math.max(100,p.s*3):50;p.m+=b;ev(p,'stop','定年退職',`退職金${b}万円。お疲れさまでした！`);setPd(p,'retire','老後をどう過ごす？',['田舎でスローライフ（幸せ+30）','世界一周旅行（-500万円）','老後に起業（一発勝負）']);break}
   case 'E':{p.d=++S.fin;const b=[40,25,15,10,5,0][p.d-1]||0;p.h+=b;let x=`${p.d}番目に到着。幸せ+${b}`;if(p.st){const n=roll(),g=p.st*n*65;p.m+=g;x+=`。株${p.st}口を売って+${g}万円`;p.st=0}if(p.m<0){p.h-=20;x+='。借金が残って幸せ-20'}ev(p,'goal','ゴール！',x);break}
   }}
-function diffWrap(p,f){const b=[p.m,p.h,p.l,p.a,p.g|0],q=S.eq;f();if(S.ev&&S.ev.q>q&&S.ev.i===S.pl.indexOf(p))S.ev.d=[p.m-b[0],p.h-b[1],p.l-b[2],p.a-b[3],(p.g|0)-b[4]]}
+function diffWrap(p,f){const b=[p.m,p.h,p.l,p.a,p.g|0,p.cm|0],q=S.eq;f();if(S.ev&&S.ev.q>q&&S.ev.i===S.pl.indexOf(p))S.ev.d=[p.m-b[0],p.h-b[1],p.l-b[2],p.a-b[3],Math.round(((p.g|0)-b[4])*6)/10,(p.cm|0)-b[5]]}
 function nextTurn(){const n=S.pl.length;for(let k=1;k<=n;k++){const j=(S.tu+k)%n;if(!S.pl[j].d){S.tu=j;return}}S.ph='end';log('全員ゴール！結果発表')}
-function post(p){if(S.pd)return;if(p.ws){p.ws=0;setPd(p,'slot',p.zn?`学力スロット（ゾーン中・あと${p.zn}回）`:'学力スロット',['スロットを回す']);return}if(p.xe){p.xe=0;startPick(p)}}
+const RANKS=['平社員','主任','係長','課長','部長','役員','社長'];
+function promo(p){const hs=!p.u&&p.un<0,n=roll()+Math.floor((p.cm|0)/15)+(hs?1:0)+Math.max(0,Math.floor((mydev(p)-50)/10));const up=n<=3?0:n<=5?1:n<=7?2:3,f=p.rk|0;p.rk=Math.min(6,f+up);const gain=(p.rk-f)*30;p.s+=gain;
+  S.pr={q:++S.lq,i:S.pl.indexOf(p),f,t:p.rk,n};const nm=JOBS[p.j][0]==='フリーター'?['バイト','バイトリーダー','時間帯責任者','店長代理','店長','エリア長','オーナー']:RANKS;
+  if(up){p.h+=5*up;ev(p,'life',`${nm[p.rk]}に昇進！`,`役職ガチャ ${n}（コミュ力${hs?'・高卒の叩き上げ+1':''}込み）。${nm[f]} → ${nm[p.rk]}。給料+${gain}万円`)}else{p.h-=5;ev(p,'black','昇進見送り…',`役職ガチャ ${n}。${nm[f]}のまま。後輩に抜かれた`)}}
+function dateGo(p,pd,k){const i=pd.j[k],sp=DSP[i][0],hit=DSP[i][1]===LK[p.t],nm=sn(p.t);p.m-=10;
+  if(hit){if(crush(p)){p.a=Math.min(5,p.a+2);p.h+=5;ev(p,'date','デート大成功！',`${sp}は大正解！${nm}「ここ来てみたかったんだ！」好感度+2`)}else{p.l+=15;p.h+=5;ev(p,'date','デート大成功！',`${nm}と${sp}へ。「やっぱりわかってるね」`)}}
+  else if(Math.random()<.5){if(crush(p)){p.a=Math.min(5,p.a+1);ev(p,'date','デート',`${sp}へ。悪くない雰囲気`)}else{p.l+=5;ev(p,'date','デート',`${nm}と${sp}へ。のんびり過ごした`)}}
+  else{if(crush(p)){p.a=Math.max(0,p.a-1);p.h-=3;ev(p,'date','デート失敗…',`${sp}は${nm}の好みじゃなかった。微妙な空気… 好感度-1`)}else{p.l-=5;p.h-=3;ev(p,'date','デート失敗…',`${sp}で${nm}が退屈そう… 愛情-5`)}}
+  checkFull(p)}
+function startJobs(p){const rt=p.ct===2?'n':'t';const pool=JOBS.map((j,i)=>i).filter(i=>JOBS[i][4]!=='x'&&(!JOBS[i][2]||(p.u===1&&JOBS[i][4]==='b')||(p.u===2&&JOBS[i][4]==='r')||(JOBS[i][4]===''&&p.u>0))&&(!JOBS[i][5]||JOBS[i][5]===rt));const nb=0;const nj=3+(p.ct===1?1:0);const js=[];if(rt==='n'){const m=pool.filter(i=>['公務員','学校の先生','市役所職員'].includes(JOBS[i][0]));js.push(pick(m));if(m.length>1&&nj>3){const o=m.find(i=>i!==js[0]);js.push(o)}}while(js.length<nj&&js.length<pool.length){const i=pick(pool);if(!js.includes(i))js.push(i)}
+    ev(p,'stop',p.u?'就職活動':'高卒で就職活動',`就活力${jpow(p)}${p.un>=0?`（${UNIS[p.un][0]}卒）`:''}。${js.length}社にエントリー${p.ct===1?'（東京は1社多い）':''}`);setPd(p,'apply','エントリーした会社',js);}
+function post(p){if(S.pd)return;if(p.ws){p.ws--;setPd(p,'slot',(p.zn?`能力スロット（ゾーン中・あと${p.zn}回）`:'能力スロット')+(p.rw2?'・予備校':''),['勉強スロット（偏差値UP）','青春スロット（コミュ力UP）']);return}if(p.xe){p.xe=0;startPick(p);return}if(p.pg){p.pg=0;setPd(p,'promo','役職ガチャ（10年に一度の昇進チャンス）',['役職ガチャを回す'])}}
 function startPick(p){setPd(p,'cityx','東京の大学か、新潟の大学か',['東京の大学を受ける（受かれば学費と生活費-600万円）','新潟の大学を受ける（受かれば学費-300万円）'])}
 function offer(p,c){const L=UNIS.map((u,i)=>i).filter(i=>UNIS[i][2]===c).sort((a,b)=>udev(p,b)-udev(p,a)),d=mydev(p);const o=[];
   const up=L.filter(i=>udev(p,i)>d+1.5),mid=L.slice().sort((a,b)=>Math.abs(udev(p,a)-d)-Math.abs(udev(p,b)-d)),dn=L.filter(i=>udev(p,i)<d-2.5);
   const add=i=>{if(i!=null&&!o.includes(i)&&o.length<3)o.push(i)};add(up[up.length-1]);add(mid[0]);add(dn[0]);mid.forEach(add);return o.sort((a,b)=>udev(p,b)-udev(p,a))}
-function spinSlot(p){const z=p.zn>0;if(z)p.zn--;const w=()=>{const r=Math.random();return r<.3?0:r<.7?1:2};let rs,k;
+function spinSlot(p,st){st=st?1:0;const z=p.zn>0;if(z)p.zn--;const w=()=>{const r=Math.random();return r<.3?0:r<.7?1:2};let rs,k;
   if(Math.random()<.03){rs=[7,7,7];k=3}else{rs=[w(),w(),w()];if(Math.random()<.06){rs=[rs[0],rs[0],rs[0]]}k=rs[0]===rs[1]&&rs[1]===rs[2]?2:(rs[0]===rs[1]||rs[1]===rs[2]||rs[0]===rs[2])?1:0}
-  const base=rs[0]+rs[1]+rs[2];let g=k===2?base*2+2:base;if(k===3)g=21;const mul=[];if(k===2)mul.push('そろって2倍+2');if(z){g*=2;mul.push('ゾーン2倍')}if(p.tr===3){g+=1;mul.push('勉強家+1')}
-  const b=p.g|0;if(k===3)p.zn=3;p.g+=g;S.sl={q:++S.lq,i:S.pl.indexOf(p),r:rs,k,g,b,m:mul.join('・'),z:z?1:0};
-  ev(p,'school',k===3?'7・7・7 大当たり！':g>=8?'大きく伸びた！':g>=4?'コツコツ前進':'今日は集中できず…',`学力スロット ${rs.join('・')}${mul.length?'（'+mul.join('・')+'）':''}。学力 ${b} → ${p.g}（+${g}）${k===3?'。ゾーン突入、次の3回は2倍！':''}。偏差値${mydev(p)}`)}
+  const base=rs[0]+rs[1]+rs[2];let g=k===2?base*2+2:base;if(k===3)g=21;const mul=[];if(k===2)mul.push('そろって2倍+2');if(z){g*=2;mul.push('ゾーン2倍')}if(!st&&p.tr===3){g+=1;mul.push('勉強家+1')}if(st&&p.tr===4){g+=1;mul.push('人たらし+1')}
+  const b=st?p.cm|0:mydev(p);if(k===3)p.zn=3;if(st)p.cm+=g;else p.g+=g;const a=st?p.cm:mydev(p);S.sl={q:++S.lq,i:S.pl.indexOf(p),r:rs,k,g,b,a,s:st,m:mul.join('・'),z:z?1:0};
+  ev(p,'school',k===3?'7・7・7 大当たり！':g>=8?'大きく伸びた！':g>=4?'コツコツ前進':'今日は集中できず…',`${st?'青春':'勉強'}スロット ${rs.join('・')}${mul.length?'（'+mul.join('・')+'）':''}。${st?'コミュ力':'偏差値'} ${b} → ${a}${k===3?'。ゾーン突入、次の3回は2倍！':''}`)}
 function exScore(me,u,r){const [i,pc,ok,n]=r,q=Math.min(.995,Math.max(.005,(n+.5)/100));let v=Math.round((me-3.2*Math.log(q/(1-q)))*10)/10;if(ok&&v<u)v=u;if(!ok&&v>=u)v=Math.round((u-.1)*10)/10;return Math.max(25,Math.min(85,v))}
 function jobExam(p,xp){const rs=xp.map(j=>{const pc=jpct(p,j),n=Math.floor(Math.random()*100);const r=[j,pc,n<pc?1:0,n];r.push(exScore(jpow(p),jline(j),r));return r});S.ex={q:++S.lq,i:S.pl.indexOf(p),r:rs,j:1};
   const ok=rs.filter(r=>r[2]).map(r=>r[0]);const txt=rs.map(r=>`${JOBS[r[0]][0]} ${r[2]?'内定':'不採用'}（評価${r[4]}／ライン${jline(r[0])}）`).join('、');
   if(ok.length){p.h+=3*ok.length;ev(p,'stop',ok.length===rs.length?'全部内定！':`${ok.length}社から内定！`,txt);setPd(p,'job','どの仕事に就く？',ok.map(i=>`${JOBS[i][0]}（給料 ${JOBS[i][1]||(JOBS[i][0]==='ベンチャー起業家'?'30〜1000':'80〜480')}万円）`),{j:ok})}
   else{const j=JOBS.findIndex(x=>x[0]==='フリーター');p.j=j;p.s=JOBS[j][1];p.h-=10;ev(p,'black','全滅…フリーターに',txt+'。バイトを掛け持ちしながら生きていく（給料120万円）');life(p,'就活全滅、フリーターに')}}
-function exam(p,xp){const rs=xp.map(i=>{const pc=upct(p,i),n=Math.floor(Math.random()*100);const r=[i,pc,n<pc?1:0,n];r.push(exScore(mydev(p),udev(p,i),r));return r});S.ex={q:++S.lq,i:S.pl.indexOf(p),r:rs};
-  const ok=rs.filter(r=>r[2]).map(r=>r[0]);const txt=rs.map(r=>`${UNIS[r[0]][0]} ${r[2]?'合格':'不合格'}（本番${r[4]}／ライン${udev(p,r[0])}）`).join('、');
+function exam(p,xp){const rs=xp.map(i=>{const pc=upct(p,i),fi=Math.random()<.15?4+rnd(5):0,d=mydev(p)+fi-udev(p,i),pc2=Math.max(2,Math.min(97,Math.round(100/(1+Math.exp(-d/3.2))))),n=Math.floor(Math.random()*100);const r=[i,pc,n<pc2?1:0,n];r.push(exScore(mydev(p)+fi,udev(p,i),r));r.push(fi);return r});S.ex={q:++S.lq,i:S.pl.indexOf(p),r:rs};
+  const ok=rs.filter(r=>r[2]).map(r=>r[0]);const txt=rs.map(r=>`${UNIS[r[0]][0]} ${r[2]?'合格':'不合格'}（本番${r[4]}${r[5]?'🔥':''}／ライン${udev(p,r[0])}）`).join('、');
   if(ok.length){p.h+=5*ok.length;ev(p,'stop',ok.length===3?'全部合格！':`${ok.length}校合格！`,txt);setPd(p,'enter','どの大学に進学する？',ok.map(i=>`${UNIS[i][0]}（偏差値${udev(p,i)}・${UNIS[i][2]===1?'東京コース・学費と生活費-600万円':'新潟コース・学費-300万円'}）`),{j:ok})}
-  else{p.h-=10;ev(p,'black',p.rn>=2?'3年目も全滅…':'全滅…',txt+(p.rn>=2?'。浪人はここまで':''));setPd(p,'fail','どうする？',p.rn<2?[`浪人する（${p.rn+1}浪目・予備校代-100万円・1年遅れる）`,'就職する']:['就職する'])}}
+  else{p.h-=10;ev(p,'black',p.rn>=2?'3年目も全滅…':'全滅…',txt+(p.rn>=2?'。浪人はここまで':''));setPd(p,'fail','どうする？',p.rn<2?[`浪人する（${p.rn+1}浪目・-100万円・スロット2回・1年遅れる）`,'就職する']:['就職する'])}}
 function cityFx(p,k,pre){let x=pre;if(k===0){p.ct=1;x+='チャンスもお金も誘惑も多い東京コースへ。';if(p.r>0){p.l-=10;x+=`${sn(p.t)}とは遠距離に…`}else if(crush(p)){p.a=Math.max(0,p.a-1);x+=`${sn(p.t)}とは離ればなれに…`}ev(p,'tokyo','上京！',x)}else{p.ct=2;p.h+=5;x+='家族の近くで、安定の新潟コースへ。';if(p.r>0){p.l+=10;x+=`${sn(p.t)}と同じ街で過ごせる`}else if(crush(p)){p.a=Math.min(5,p.a+1);x+=`${sn(p.t)}も地元に残る！`}ev(p,'niigata','新潟に残る',x);checkFull(p)}}
-function doSpin(p){if(p.rw){p.rw=0;diffWrap(p,()=>{p.g+=6;p.h-=2;ev(p,'school','予備校の1年',`朝から晩まで自習室。模試の判定に一喜一憂…学力+6`)});p.ws=1;p.xe=1;post(p);if(!S.pd)nextTurn();return}
-  const n=roll(),f=p.p;let paid=0;
+function doSpin(p){if(p.rw){p.rw=0;diffWrap(p,()=>{p.h-=2;ev(p,'school','予備校の1年',`朝から晩まで自習室。スロットを2回回せる！`)});p.ws=2;p.rw2=1;p.xe=1;post(p);if(!S.pd)nextTurn();return}
+  const n=roll(),f=p.p,a0=age(p.p,p);let paid=0;
   for(let k=0;k<n;k++){p.p=nx(p.p,p);const t=BOARD[p.p];if(t==='E'||/\d/.test(t))break;if(t==='P'&&k<n-1)paid+=pay(p)}
   if(paid)log(`${p.n}：給料日を通過 ${paid>=0?'+':''}${paid}万円`);
   S.sp={q:++S.sq,i:S.pl.indexOf(p),n,f,t:p.p,y:paid};
-  diffWrap(p,()=>land(p));if(SEGOF(p.p)==='A'&&BOARD[p.p]!=='1')p.ws=1;post(p);if(!S.pd)nextTurn()}
+  diffWrap(p,()=>land(p));if(SEGOF(p.p)==='A'&&BOARD[p.p]!=='1')p.ws=1;const a1=age(p.p,p);if(p.j>=0&&[32,42,52,62].some(x=>a0<x&&a1>=x))p.pg=1;post(p);if(!S.pd)nextTurn()}
 function choose(p,k){const pd=S.pd;S.pd=null;
   diffWrap(p,()=>{switch(pd.k){
   case 'ctype':{const js=k===0?SPORTS:CULT;ev(p,'school',k===0?'運動部に決めた':'文化部に決めた','どの部活に入る？');setPd(p,'club','部活を選ぼう',js.map(i=>`${CLUBS[i][0]}（${CLUBS[i][1]}）`),{j:js});break}
   case 'club':{const c=pd.j[k];p.cl=c;p.h+=3;if(c===6)p.g+=3;ev(p,'school',`${CLUBS[c][0]}に入部`,`${CLUBS[c][1]}。6年間の部活生活が始まる`);life(p,`${CLUBS[c][0]}に入部`);break}
   case 'uni':{if(k<2){p.u=k+1;ev(p,'stop',k?'理系で受験':'文系で受験',`偏差値${mydev(p)}。東京の大学か新潟の大学か、まず受ける場所を決めよう`);startPick(p)}else{p.m+=200;ev(p,'stop','すぐに就職','一足先に社会へ。貯金+200万円');setPd(p,'city','どこで働く？',['東京で働く','新潟で働く'])}break}
-  case 'slot':spinSlot(p);break;
+  case 'slot':spinSlot(p,k);if(!p.ws)p.rw2=0;break;
+  case 'promo':promo(p);break;
+  case 'date':dateGo(p,pd,k);break;
   case 'cityx':{const c=k?2:1,xp=offer(p,c);ev(p,'stop',k?'新潟の大学を受験':'東京の大学を受験',`偏差値${mydev(p)}で受けられるのは：${xp.map(i=>`${UNIS[i][0]}（${upct(p,i)}%）`).join('、')}`);setPd(p,'pick','この3校を受験する',xp);break}
   case 'pick':exam(p,pd.o);break;
   case 'apply':jobExam(p,pd.o);break;
   case 'enter':{const i=pd.j[k];p.un=i;const tk=UNIS[i][2]===1,c=tk?600:300;p.m-=c;life(p,`${UNIS[i][0]}に進学${p.rn?`（${p.rn}浪）`:''}`);cityFx(p,tk?0:1,`${UNIS[i][0]}に進学！学費と生活費で${c}万円。`);break}
-  case 'fail':if(k===0&&p.rn<2){p.rn++;p.m-=100;p.h-=5;p.rw=1;ev(p,'stop',`浪人${p.rn}年目`,`予備校代-100万円。次の番は予備校で1年猛勉強して、もう一度3校受ける${p.rn===2?'（これがラストチャンス）':''}`);life(p,`浪人${p.rn}年目`)}else{p.u=0;p.m+=200;ev(p,'stop','就職する','受験はここまで。一足先に社会へ。貯金+200万円');life(p,'受験をやめて就職');setPd(p,'city','どこで働く？',['東京で働く','新潟で働く'])}break;
-  case 'city':{const r=p.g>=40;let x='';if(k===0){p.ct=1;if(p.u){const c=r?400:600;p.m-=c;x=`学費と生活費で${c}万円${r?'（推薦で割引）':''}。`}x+='チャンスもお金も誘惑も多い東京コースへ。';if(p.r>0){p.l-=10;x+=`${sn(p.t)}とは遠距離に…`}else if(crush(p)){p.a=Math.max(0,p.a-1);x+=`${sn(p.t)}とは離ればなれに…`}ev(p,'tokyo','上京！',x)}else{p.ct=2;if(p.u){const c=r?150:300;p.m-=c;x=`学費${c}万円${r?'（推薦で割引）':''}。`}p.h+=5;x+='家族の近くで、安定の新潟コースへ。';if(p.r>0){p.l+=10;x+=`${sn(p.t)}と同じ街で過ごせる`}else if(crush(p)){p.a=Math.min(5,p.a+1);x+=`${sn(p.t)}も地元に残る！`}ev(p,'niigata','新潟に残る',x);checkFull(p)}break}
+  case 'fail':if(k===0&&p.rn<2){p.rn++;p.m-=100;p.h-=5;p.rw=1;ev(p,'stop',`浪人${p.rn}年目`,`予備校代-100万円。次の番は予備校でスロットを2回回して、もう一度受験する${p.rn===2?'（これがラストチャンス）':''}`);life(p,`浪人${p.rn}年目`)}else{p.u=0;p.m+=200;ev(p,'stop','就職する','受験はここまで。一足先に社会へ。貯金+200万円');life(p,'受験をやめて就職');setPd(p,'city','どこで働く？',['東京で働く','新潟で働く'])}break;
+  case 'city':{const r=p.g>=40;let x='';if(k===0){p.ct=1;if(p.u){const c=r?400:600;p.m-=c;x=`学費と生活費で${c}万円${r?'（推薦で割引）':''}。`}x+='チャンスもお金も誘惑も多い東京コースへ。';if(p.r>0){p.l-=10;x+=`${sn(p.t)}とは遠距離に…`}else if(crush(p)){p.a=Math.max(0,p.a-1);x+=`${sn(p.t)}とは離ればなれに…`}ev(p,'tokyo','上京！',x)}else{p.ct=2;if(p.u){const c=r?150:300;p.m-=c;x=`学費${c}万円${r?'（推薦で割引）':''}。`}p.h+=5;x+='家族の近くで、安定の新潟コースへ。';if(p.r>0){p.l+=10;x+=`${sn(p.t)}と同じ街で過ごせる`}else if(crush(p)){p.a=Math.min(5,p.a+1);x+=`${sn(p.t)}も地元に残る！`}ev(p,'niigata','新潟に残る',x);checkFull(p)}if(!p.u&&p.j<0)startJobs(p);break}
   case 'job':{const j=pd.j[k];p.j=j;p.s=JOBS[j][1];p.h+=JOBS[j][3];let bx='';if(p.ct===1&&p.s>0){p.s+=30;bx='（東京の給料+30万円）'}else if(p.ct===2){p.h+=10;bx='（地元就職で家族も安心、幸せ+10）'}ev(p,'stop',`${JOBS[j][0]}になった`,(JOBS[j][1]?`給料日ごとに${p.s}万円`:`給料はルーレット次第（${JOBS[j][0]==='ベンチャー起業家'?'30〜1000':'80〜480'}万円）`)+bx);break}
   case 'switch':if(k===0){const old=p.t;p.t=pd.nt;p.a=1;ev(p,'love','乗り換えた',`${sn(old)}への想いは胸にしまって、${fn(p.t)}にアタック開始`)}else{p.a=Math.min(5,p.a+1);ev(p,'love','一途',`${sn(p.t)}一筋。想いが強まった`);checkFull(p)}break;
   case 'confess':if(k===0)confess(p);else log(`${p.n}：告白は見送り`);break;
@@ -579,7 +593,7 @@ function hostAct(a,local){
   if(a.type==='again'){S.pl=S.pl.map(p=>newPlayer(p.c,p.n,p.k));Object.assign(S,{ph:'lobby',tu:0,sp:null,ev:null,pd:null,fin:0,lg:[]});for(const k in LIFE)delete LIFE[k];hostAct({type:'start',code},true);return;Object.assign(S,{ph:'play',tu:0,sp:null,ev:null,pd:null,fin:0,lg:[]});log('もう一度、人生をやり直そう！');broadcast()}
 }
 function act(a){a.code=code;if(isHost)hostAct(a,true);else if(R){busyAct=true;R.emit('act',a).catch(()=>{});setTimeout(()=>{busyAct=false;render()},2500);render()}}
-function validState(d){if(!(d&&typeof d==='object'&&d.code===code&&Array.isArray(d.pl)&&d.pl.length<=6&&Array.isArray(d.lg)))return false;d.pl.forEach(p=>{if(!Array.isArray(p.it))p.it=[];p.st|=0;p.g|=0;p.sc|=0;p.ct|=0;if(p.og==null)p.og=-1;if(p.cl==null)p.cl=-1;p.cw|=0;p.rn|=0;p.rw|=0;p.ws|=0;p.xe|=0;p.zn|=0;if(p.un==null)p.un=-1;if(p.tr==null)p.tr=-1;p.q|=0});return true}
+function validState(d){if(!(d&&typeof d==='object'&&d.code===code&&Array.isArray(d.pl)&&d.pl.length<=6&&Array.isArray(d.lg)))return false;d.pl.forEach(p=>{if(!Array.isArray(p.it))p.it=[];p.st|=0;p.g|=0;p.sc|=0;p.ct|=0;if(p.og==null)p.og=-1;if(p.cl==null)p.cl=-1;p.cw|=0;p.rn|=0;p.rw|=0;p.ws|=0;p.cm|=0;p.rk|=0;p.pg|=0;p.xe|=0;p.zn|=0;if(p.un==null)p.un=-1;if(p.tr==null)p.tr=-1;p.q|=0});return true}
 function recv(d){if(isHost||!validState(d))return;if(S&&d.h===S.h&&d.v<=S.v)return;busyAct=false;onState(d)}
 async function connectRoom(){
   if(!room||!code||R)return;
@@ -598,7 +612,7 @@ const myName=()=>($('nm').value.trim()||'ななし').slice(0,8);
 function enter(c,host){
   code=c;try{localStorage.setItem('tjr-name',myName())}catch(e){}
   let saved=null;try{saved=JSON.parse(localStorage.getItem('tjr-h-'+c)||'null');Object.assign(LIFE,JSON.parse(localStorage.getItem('tjr-l-'+c)||'{}'))}catch(e){}
-  if(saved&&saved.bv!==BV)saved=null;if(host||saved){isHost=true;S=saved&&saved.code===c?saved:newState(c);S.pl.forEach(p=>{if(!Array.isArray(p.it))p.it=[];p.st|=0;p.g|=0;p.sc|=0;p.ct|=0;if(p.og==null)p.og=-1;if(p.cl==null)p.cl=-1;p.cw|=0;p.rn|=0;p.rw|=0;p.ws|=0;p.xe|=0;p.zn|=0;if(p.un==null)p.un=-1;if(p.tr==null)p.tr=-1;p.q|=0});if(!S.pl.some(p=>p.c===cid)&&S.ph==='lobby')S.pl.push(newPlayer(cid,myName(),S.pl.length));if(!saved)log(`${myName()}が部屋を作りました`);broadcast()}
+  if(saved&&saved.bv!==BV)saved=null;if(host||saved){isHost=true;S=saved&&saved.code===c?saved:newState(c);S.pl.forEach(p=>{if(!Array.isArray(p.it))p.it=[];p.st|=0;p.g|=0;p.sc|=0;p.ct|=0;if(p.og==null)p.og=-1;if(p.cl==null)p.cl=-1;p.cw|=0;p.rn|=0;p.rw|=0;p.ws|=0;p.cm|=0;p.rk|=0;p.pg|=0;p.xe|=0;p.zn|=0;if(p.un==null)p.un=-1;if(p.tr==null)p.tr=-1;p.q|=0});if(!S.pl.some(p=>p.c===cid)&&S.ph==='lobby')S.pl.push(newPlayer(cid,myName(),S.pl.length));if(!saved)log(`${myName()}が部屋を作りました`);broadcast()}
   else{isHost=false;S=null}
   try{location.hash=c}catch(e){}
   $('lobby').hidden=true;render();connectRoom()}
@@ -711,7 +725,7 @@ function drawTokens(){
   if(S.ph==='play'&&!anim&&S.tu!==lastTurn){lastTurn=S.tu;followCur()}}
 function drawHud(){if(typeof SND!=='undefined')SND.want=themeOf();const h=$('hud');if(!S||S.ph==='lobby'||!S.pl.length){h.hidden=true;return}const p=S.pl[S.tu]||S.pl[0];const pos=disp[p.c]??p.p;h.hidden=false;
   const sal=p.j<0?(p.u?'仕送り・バイト':age(pos)<=18?'おこづかい':'アルバイト'):JOBS[p.j][1]?`${JOBS[p.j][1]+(p.s-JOBS[p.j][1])}万円`:'0〜500万円';
-  h.innerHTML=`<div class="hc"><div class="hn"><span class="tok" style="background:${COLORS[p.k]}"></span>${esc(p.n)}・<b>${age(pos,p)}歳</b><small>${2014+age(pos,p)}年</small>${grade(p,pos)?`<small>（${grade(p,pos)}）</small>`:''}</div><div class="hr"><span>給料</span><b>${esc(sal)}</b></div><div class="hr"><span>所持金</span><b class="${p.m<0?'neg':''}">${esc(yen(p.m))}</b></div></div><div class="pin"><svg viewBox="0 0 12 16" width="12" height="16"><path d="M6 0a6 6 0 0 1 6 6c0 4-6 10-6 10S0 10 0 6a6 6 0 0 1 6-6z" fill="#ff2e6e"/><circle cx="6" cy="6" r="2.4" fill="#fff"/></svg>${place(pos)}${p.j>=0?'・'+esc(JOBS[p.j][0]):''}</div>`}
+  h.innerHTML=`<div class="hc"><div class="hn"><span class="tok" style="background:${COLORS[p.k]}"></span>${esc(p.n)}・<b>${age(pos,p)}歳</b><small>${2014+age(pos,p)}年</small>${grade(p,pos)?`<small>（${grade(p,pos)}）</small>`:''}</div><div class="hr"><span>給料</span><b>${esc(sal)}</b></div><div class="hr"><span>所持金</span><b class="${p.m<0?'neg':''}">${esc(yen(p.m))}</b></div></div><div class="pin"><svg viewBox="0 0 12 16" width="12" height="16"><path d="M6 0a6 6 0 0 1 6 6c0 4-6 10-6 10S0 10 0 6a6 6 0 0 1 6-6z" fill="#ff2e6e"/><circle cx="6" cy="6" r="2.4" fill="#fff"/></svg>${place(pos)}${p.j>=0?'・'+esc(JOBS[p.j][0])+(p.rk?'（'+RANKS[p.rk]+'）':''):''}</div>`}
 function fxAt(p){const i=S.pl.indexOf(p);return pieceXY(i,disp[p.c]??p.p)}
 function svgEl(tag,at,cls,html){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(cls)e.setAttribute('class',cls);if(html)e.innerHTML=html;$('fx').appendChild(e);return e}
 function mood(p,kind){const id='pc_'+String(p.c).replace(/[^a-z0-9]/gi,'_'),pc=document.getElementById(id);if(pc){pc.classList.remove('joy','sad');void pc.getBBox();pc.classList.add(kind);setTimeout(()=>pc.classList.remove(kind),kind==='joy'?1700:2600)}
@@ -726,12 +740,12 @@ function coins(p,amt){const [x,y]=fxAt(p);const n=Math.max(4,Math.min(18,Math.ro
     const dx=(Math.random()-.5)*(out?420:120);c.style.setProperty('--dx',dx+'px');c.style.setProperty('--up',-(90+Math.random()*90)+'px');c.style.setProperty('--dy',(70+Math.random()*120)+'px');c.style.animationDelay=k*.07+'s';els.push(e)}
   setTimeout(()=>els.forEach(e=>e.remove()),2400)}
 function floatTxt(pos,txt,col){const [x,y]=PTS[pos];const t=document.createElementNS(NS,'text');t.setAttribute('x',x);t.setAttribute('y',y-95);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','30');t.setAttribute('fill',col);t.setAttribute('class','fl');t.textContent=txt;$('fx').appendChild(t);setTimeout(()=>t.remove(),1700)}
-function relTxt(p){if(p.r===2)return `既婚：${esc(sn(p.t))}`+(p.x?`・子ども${p.x}人`:'');if(p.r===1)return `恋人：${esc(sn(p.t))}`;if(p.t>=0)return `片想い：${esc(sn(p.t))} <span class="hg">${'♥'.repeat(p.a)}<s>${'♥'.repeat(5-p.a)}</s></span>`;return 'フリー'}
+function relTxt(p){if(p.r===2)return `既婚：${esc(sn(p.t))}`+(p.x?`・子ども${p.x}人`:'');if(p.r===1)return `恋人：${esc(sn(p.t))}`;if(p.t>=0)return `片想い：${esc(sn(p.t))}（${LIKE[LK[p.t]]}が好き） <span class="hg">${'♥'.repeat(p.a)}<s>${'♥'.repeat(5-p.a)}</s></span>`;return 'フリー'}
 function drawPlayers(){
   if(!S){$('plist').innerHTML='<p class="note">まだ誰もいません</p>';return}
   $('plist').innerHTML=S.pl.map((p,i)=>`<div class="pl${S.ph==='play'&&i===S.tu?' turn':''}"><div class="av" style="background:${COLORS[p.k]||'#999'}">${esc(p.n.slice(0,1))}</div>
   <div class="nm">${esc(p.n)}<small>${mine(p.c)?'あなた・':''}${p.j>=0?esc(JOBS[p.j][0]):p.u&&p.un>=0?esc(UNIS[p.un][0])+(['','（文系）','（理系）'][p.u]):p.u&&p.rn?`浪人${p.rn}年目`:p.u?['','文系','理系'][p.u]+'で受験中':esc(grade(p,disp[p.c]??p.p)||'学生')}${p.o===1?'・持ち家':p.o===2?'・賃貸':''}${p.d?`・${p.d}着`:''}</small></div>
-  <div class="stats"><span>所持金 <b style="color:${p.m<0?'#d32f2f':'inherit'}">${esc(yen(p.m))}</b></span><span>幸せ <b>${p.h}</b></span><span>愛情 <b>${p.l}</b></span><span>学力 <b>${p.g|0}</b></span></div>
+  <div class="stats"><span>所持金 <b style="color:${p.m<0?'#d32f2f':'inherit'}">${esc(yen(p.m))}</b></span><span>幸せ <b>${p.h}</b></span><span>愛情 <b>${p.l}</b></span><span>偏差値 <b>${mydev(p)}</b></span><span>コミュ力 <b>${p.cm|0}</b></span></div>
   <div class="rel">${ORIG[p.og]?esc(ORIG[p.og][0])+'・'+esc(TRAIT[p.tr][0])+(CLUBS[p.cl]?'・'+CLUBS[p.cl][0]:'')+'<br>':''}${relTxt(p)}${p.st||p.it.length?`<br>持ち物：${[p.st?`株×${p.st}`:'',...['c','g'].map(t=>{const n=p.it.filter(x=>x===t).length;return n?(t==='c'?'車':'金の延べ棒')+(n>1?'×'+n:''):''})].filter(Boolean).join('・')}`:''}</div></div>`).join('')}
 function drawAction(){
   const A=$('act');
@@ -747,8 +761,8 @@ function drawAction(){
   if(S.ph==='end'){A.innerHTML=`<h2>結果発表！</h2><div class="row"><button class="pri" id="resBtn">順位を見る</button>${isHost?'<button class="ghost" id="againBtn">もう一度遊ぶ</button>':''}</div>`;$('resBtn').onclick=showEnd;const ag=$('againBtn');if(ag)ag.onclick=()=>{$('endOv').hidden=true;act({type:'again'})};return}
   const cur=S.pl[S.tu];if(!cur){A.innerHTML='';return}
   if(anim){A.innerHTML=`<h2>${esc(cur.n)}の番</h2><p>ルーレット中…</p>`;return}
-  if(S.pd){const p=S.pl[S.pd.i];if(p&&mine(p.c)){const pk=S.pd.k==='pick',sl=S.pd.k==='slot';if(S.pd.k==='apply')A.innerHTML=`<h2>${esc(p.n)}：エントリーした${S.pd.o.length}社</h2><p>就活力 <b>${jpow(p)}</b>${p.un>=0?`（${esc(UNIS[p.un][0])}卒＋学力）`:'（高卒・学力）'}。内定ラインを超えれば内定です。</p><div class="opts unis">${S.pd.o.map(j=>`<div class="uc">${jobLabel(p,j)}</div>`).join('')}</div><button class="spin" data-k="0" ${busyAct?'disabled':''}>選考を受ける！</button>`;else if(pk)A.innerHTML=`<h2>${esc(p.n)}：受験する3校</h2><p>偏差値 <b>${mydev(p)}</b>（${p.u===2?'理系':'文系'}）で受けられる大学です。合格率は河合塾の偏差値を参考にした目安。</p><div class="opts unis">${S.pd.o.map(i=>`<div class="uc">${uniLabel(p,i)}</div>`).join('')}</div><button class="spin" data-k="0" ${busyAct?'disabled':''}>3校を受験する！</button>`;else 
-      if(sl)A.innerHTML=`<h2>${esc(p.n)}：${esc(S.pd.x)}</h2><p>マスのあとは学力スロット。3つそろうと大きく伸びる。いまの偏差値 <b>${mydev(p)}</b></p><button class="spin" data-k="0" ${busyAct?'disabled':''}>スロットを回す</button>`;
+  if(S.pd){const p=S.pl[S.pd.i];if(p&&mine(p.c)){const pk=S.pd.k==='pick',sl=S.pd.k==='slot';if(S.pd.k==='promo')A.innerHTML=`<h2>${esc(p.n)}：${esc(S.pd.x)}</h2><p>いまの役職：<b>${esc(RANKS[p.rk|0])}</b>。コミュ力と偏差値が高いほど上がりやすい。</p><button class="spin" data-k="0" ${busyAct?'disabled':''}>役職ガチャを回す</button>`;else if(S.pd.k==='apply')A.innerHTML=`<h2>${esc(p.n)}：エントリーした${S.pd.o.length}社</h2><p>就活力 <b>${jpow(p)}</b>${p.un>=0?`（${esc(UNIS[p.un][0])}卒＋偏差値＋コミュ力）`:'（高卒・偏差値＋コミュ力）'}。内定ラインを超えれば内定です。</p><div class="opts unis">${S.pd.o.map(j=>`<div class="uc">${jobLabel(p,j)}</div>`).join('')}</div><button class="spin" data-k="0" ${busyAct?'disabled':''}>選考を受ける！</button>`;else if(pk)A.innerHTML=`<h2>${esc(p.n)}：受験する3校</h2><p>偏差値 <b>${mydev(p)}</b>（${p.u===2?'理系':'文系'}）で受けられる大学です。合格率は河合塾の偏差値を参考にした目安。</p><div class="opts unis">${S.pd.o.map(i=>`<div class="uc">${uniLabel(p,i)}</div>`).join('')}</div><button class="spin" data-k="0" ${busyAct?'disabled':''}>3校を受験する！</button>`;else 
+      if(sl)A.innerHTML=`<h2>${esc(p.n)}：${esc(S.pd.x)}</h2><p>どっちを伸ばす？ 偏差値 <b>${mydev(p)}</b>（受験・就活）／コミュ力 <b>${p.cm|0}</b>（出会い・告白・就活・昇進）</p><button class="spin" data-k="0" ${busyAct?'disabled':''}>勉強スロット（偏差値）</button><button class="spin" data-k="1" style="margin-top:8px;background:#ff8a50" ${busyAct?'disabled':''}>青春スロット（コミュ力）</button>`;
       else A.innerHTML=`<h2>${esc(p.n)}：${esc(S.pd.x)}</h2>${pk?`<p>偏差値 <b>${mydev(p)}</b>（${p.u===2?'理系':'文系'}）。${S.pd.xp.length?'受ける大学：'+S.pd.xp.map(i=>esc(UNIS[i][0])).join('・'):'合格率は河合塾の偏差値を参考にした目安です'}</p>`:''}<div class="opts${pk?' unis':''}">${S.pd.o.map((o,k)=>`<button data-k="${k}" ${busyAct?'disabled':''}>${pk?uniLabel(p,o):esc(o)}</button>`).join('')}</div><div class="row"><button class="ghost" data-k="${rnd(S.pd.o.length)}" ${busyAct?'disabled':''}>おまかせ（運命に任せる）</button></div>`;
       A.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>act({type:'choose',cid:p.c,k:+b.dataset.k,v:S.v}))}
     else A.innerHTML=`<h2>${esc(p?p.n:'')}が考え中…</h2><p>${esc(S.pd.x)}</p>`;return}
@@ -765,18 +779,24 @@ function renderHead(){
   H.innerHTML=`<button class="snd" id="bgmBtn" aria-pressed="${SND.bgm}">BGM ${SND.bgm?'オン':'オフ'}</button><button class="snd" id="seBtn" aria-pressed="${SND.se}">効果音 ${SND.se?'オン':'オフ'}</button><span><span class="dot${online?' on':''}"></span>${R?(online?`オンライン ${peersN}人`:'接続中…'):'この端末のみ'}</span><span class="code">招待コード ${esc(code)}</span><button class="sec" id="cpBtn">${link?'招待リンクをコピー':'コードをコピー'}</button>${isHost&&S&&S.ph==='play'?`<button class="snd quit" id="quitBtn">${Date.now()-quitArm<4000?'本当に終了する？':'強制終了'}</button>`:''}`;
   sndBtns();const qb=$('quitBtn');if(qb)qb.onclick=()=>{if(Date.now()-quitArm<4000){quitArm=0;act({type:'quit'})}else{quitArm=Date.now();renderHead();setTimeout(renderHead,4100)}};$('cpBtn').onclick=e=>{const t=link||code;navigator.clipboard.writeText(t).then(()=>{e.target.textContent='コピーしました'},()=>{e.target.textContent=t})}}
 function drawLog(){drawSay();showOrigins();$('log').innerHTML=S?S.lg.map(l=>`<li>${esc(l)}</li>`).join(''):''}
-function render(){renderHead();drawTokens();drawPlayers();drawAction();drawLog();if(S&&S.ph==='end'&&!anim&&!endShown&&!(S.sp&&S.sp.q!==shown.sp)&&!(S.ev&&S.ev.q!==shown.ev)&&!(S.sl&&S.sl.q!==shown.sl)&&!(S.ex&&S.ex.q!==shown.ex)&&!(S.gf&&S.gf.q!==shown.gf)){endShown=true;showEnd()}if(S&&S.ph!=='end')endShown=false}
+function render(){renderHead();drawTokens();drawPlayers();drawAction();drawLog();if(S&&S.ph==='end'&&!anim&&!endShown&&!(S.sp&&S.sp.q!==shown.sp)&&!(S.ev&&S.ev.q!==shown.ev)&&!(S.sl&&S.sl.q!==shown.sl)&&!(S.ex&&S.ex.q!==shown.ex)&&!(S.gf&&S.gf.q!==shown.gf)&&!(S.pr&&S.pr.q!==shown.pr)){endShown=true;showEnd()}if(S&&S.ph!=='end')endShown=false}
 let endShown=false;
-function onState(ns){const first=!S||S.h!==ns.h;S=ns;if(first){shown.sp=S.sp?S.sp.q:0;shown.ev=S.ev?S.ev.q:0;shown.sl=S.sl?S.sl.q:0;shown.ex=S.ex?S.ex.q:0;shown.gf=S.gf?S.gf.q:0;S.pl.forEach(p=>disp[p.c]=p.p)}render();runAnims()}
+function onState(ns){const first=!S||S.h!==ns.h;S=ns;if(first){shown.sp=S.sp?S.sp.q:0;shown.ev=S.ev?S.ev.q:0;shown.sl=S.sl?S.sl.q:0;shown.ex=S.ex?S.ex.q:0;shown.gf=S.gf?S.gf.q:0;shown.pr=S.pr?S.pr.q:0;S.pl.forEach(p=>disp[p.c]=p.p)}render();runAnims()}
 async function runAnims(){if(anim)return;anim=true;
   try{for(;;){
     if(S.sp&&S.sp.q!==shown.sp){const sp=S.sp,p=S.pl[sp.i];shown.sp=sp.q;if(p){hopping=p.c;render();follow(sp.f,false);await wheel(sp.n,p);const e=document.getElementById('pc_'+String(p.c).replace(/[^a-z0-9]/gi,'_'));let x=sp.f,st=0;while(x!==sp.t&&st<12){x=nx(x,p);st++;disp[p.c]=x;se('step',st);if(e){e.classList.remove('walk');void e.getBBox();e.classList.add('walk')}drawTokens();follow(x);if(BOARD[x]==='P'&&x!==sp.t){floatTxt(x,'給料日！','#c99700');se('coin')}await sleep(260)}if(e)e.classList.remove('walk');hopping=null;if(sp.y)floatTxt(sp.t,(sp.y>0?'+':'')+sp.y+'万','#c99700')}continue}
     if(S.sl&&S.sl.q!==shown.sl){shown.sl=S.sl.q;await slotAnim(S.sl);continue}
     if(S.ex&&S.ex.q!==shown.ex){shown.ex=S.ex.q;await examAnim(S.ex);continue}
+    if(S.pr&&S.pr.q!==shown.pr){shown.pr=S.pr.q;await promoAnim(S.pr);continue}
     if(S.gf&&S.gf.q!==shown.gf){shown.gf=S.gf.q;await gfAnim(S.gf);continue}
     if(S.ev&&S.ev.q!==shown.ev){shown.ev=S.ev.q;const p=S.pl[S.ev.i];if(p&&S.ev.d&&S.ev.d[0])floatTxt(disp[p.c]??p.p,(S.ev.d[0]>0?'+':'')+S.ev.d[0]+'万',S.ev.d[0]>0?'#c99700':'#d32f2f');await card(S.ev);continue}
     break}}finally{anim=false;hopping=null;render()}}
 let rot=0;
+async function promoAnim(pr){const p=S.pl[pr.i];if(!p)return;render();const nm=p.j>=0&&JOBS[p.j][0]==='フリーター'?['バイト','バイトリーダー','時間帯責任者','店長代理','店長','エリア長','オーナー']:RANKS;
+  $('swho').textContent=p.n+'の役職ガチャ';const rs=[...document.querySelectorAll('.reel')];$('sres').innerHTML='';rs.forEach(r=>r.className='reel spin');$('slotOv').hidden=false;let t=0;const iv=setInterval(()=>{rs.forEach((r,k)=>r.textContent=1+((t+k*2)%6));t++;se('tick',t%4)},70);
+  await sleep(900);clearInterval(iv);rs.forEach(r=>r.className='reel');rs[0].textContent='';rs[2].textContent='';rs[1].textContent=pr.n;se('step',1);
+  $('sres').innerHTML=`<div class="tot">${esc(nm[pr.f])}</div>`;await sleep(500);for(let k=pr.f+1;k<=pr.t;k++){$('sres').innerHTML=`<div class="sum">↑ <b>${esc(nm[k])}</b></div>`;se('ding');await sleep(500)}
+  if(pr.t>pr.f)se(pr.t-pr.f>=2?'fanfare':'bells');else{$('sres').innerHTML=`<div class="sum">${esc(nm[pr.f])}のまま…</div>`;se('fail')}await sleep(1200);$('slotOv').hidden=true}
 const HAIR=['#5a3a2a','#2b2233','#c9772e','#7a4b9a','#3a2a24','#a0522d','#1f1f2e','#d9a441'];
 function girlSvg(h){return `<ellipse cx="100" cy="250" rx="50" ry="7" fill="#0003"/><path d="M62 70Q60 20 100 18Q140 20 138 70L146 150Q100 160 54 150Z" fill="${h}"/><path d="M74 150L60 232H140L126 150Z" fill="#ff6f9f"/><path d="M76 150Q100 140 124 150L128 170H72Z" fill="#fff"/><rect x="84" y="228" width="10" height="18" rx="4" fill="#ffe0cc"/><rect x="106" y="228" width="10" height="18" rx="4" fill="#ffe0cc"/><path d="M80 244h16v8H78zM104 244h16v8h-18z" fill="#3a1748"/>
 <path d="M76 156Q60 185 66 205" stroke="#ffe0cc" stroke-width="11" stroke-linecap="round" fill="none"/><g class="arm"><path d="M126 152Q150 130 152 98" stroke="#ffe0cc" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="153" cy="92" r="9" fill="#ffe0cc"/></g>
@@ -785,18 +805,18 @@ function girlSvg(h){return `<ellipse cx="100" cy="250" rx="50" ry="7" fill="#000
 async function gfAnim(g){const p=S.pl[g.i];if(!p||!CAND[g.t])return;render();const c=CAND[g.t];$('gfGirl').innerHTML=girlSvg(HAIR[g.t%HAIR.length]);$('gfBub').textContent=pick(['よろしくね！','ずっと一緒にいようね','えへへ、うれしい','これからよろしく！']);
   $('gfTxt').innerHTML=`${esc(c[0])}が恋人になった！<small>${esc(p.n)}に春が来た</small>`;$('gfHearts').innerHTML=Array.from({length:9},(_,k)=>`<span style="left:${10+k*10}%;animation-delay:${(k%5)*.18}s">♥</span>`).join('');
   const o=$('gfOv');[...o.querySelectorAll('#gfGirl,#gfBub,#gfTxt')].forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});o.hidden=false;se('love');await sleep(500);se('bells');await sleep(2300);o.hidden=true}
-async function slotAnim(sl){const p=S.pl[sl.i];if(!p)return;render();$('swho').textContent=p.n+'の学力スロット'+(sl.z?'（ゾーン中×2）':'');$('sres').innerHTML='';const rs=[...document.querySelectorAll('.reel')];rs.forEach(r=>{r.className='reel spin'});$('slotOv').hidden=false;
+async function slotAnim(sl){const p=S.pl[sl.i];if(!p)return;render();$('swho').textContent=p.n+(sl.s?'の青春スロット':'の勉強スロット')+(sl.z?'（ゾーン中×2）':'');$('sres').innerHTML='';const rs=[...document.querySelectorAll('.reel')];rs.forEach(r=>{r.className='reel spin'});$('slotOv').hidden=false;
   let stop=[0,0,0],t=0;const D=[0,1,2,7];const iv=setInterval(()=>{rs.forEach((r,k)=>{if(!stop[k])r.textContent=D[(t+k*2)%4]});t++;se('tick',t%4)},70);
   for(let k=0;k<3;k++){await sleep(k?420:650);stop[k]=1;rs[k].className='reel';rs[k].textContent=sl.r[k];se('step',k)}clearInterval(iv);
   const hit=sl.k>=2?[0,1,2]:sl.k===1?[0,1,2].filter(a=>[0,1,2].some(b=>b!==a&&sl.r[b]===sl.r[a])):[];hit.forEach(k=>rs[k].classList.add('hit'));
   se(sl.k===3?'fanfare':sl.k===2?'bells':sl.g>=4?'ding':'coin');
-  $('sres').innerHTML=`<div class="sum">${sl.r.join(' + ')} ${sl.m?`<em>${esc(sl.m)}</em>`:''}= <b>+${sl.g}</b></div><div class="tot">学力合計 <b id="sTot">${sl.b}</b></div>${sl.k===3?'<small>ゾーン突入！次の3回は2倍</small>':''}`;
-  await sleep(350);const T=$('sTot'),a=sl.b,c=sl.b+sl.g,t0=performance.now();await new Promise(res=>{const fr=t=>{const q=Math.min(1,(t-t0)/600);T.textContent=Math.round(a+(c-a)*q);if(q<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+  $('sres').innerHTML=`<div class="sum">${sl.r.join(' + ')} ${sl.m?`<em>${esc(sl.m)}</em>`:''}= <b>+${sl.g}</b>${sl.s?'':'<small style="display:inline;font-size:14px">（偏差値+'+(sl.g*.6).toFixed(1)+'）</small>'}</div><div class="tot">${sl.s?'コミュ力':'偏差値'} <b id="sTot">${sl.b}</b></div>${sl.k===3?'<small>ゾーン突入！次の3回は2倍</small>':''}`;
+  await sleep(350);const T=$('sTot'),a=sl.b,c=sl.a??(sl.b+sl.g),dec=!sl.s,t0=performance.now();await new Promise(res=>{const fr=t=>{const q=Math.min(1,(t-t0)/600);T.textContent=dec?(a+(c-a)*q).toFixed(1):Math.round(a+(c-a)*q);if(q<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
   await sleep(sl.k===3?1400:900);$('slotOv').hidden=true}
 async function examAnim(ex){const p=S.pl[ex.i];if(!p)return;render();const J=!!ex.j;$('exwho').textContent=p.n+(J?'の選考結果':'の合格発表');$('exScore').querySelector('small').textContent=J?'面接の評価':'本番の偏差値';$('exList').innerHTML='';$('exOv').hidden=false;const lst=[];
-  for(const r of ex.r){const [i,pc,ok,n]=r;const u=J?jline(i):udev(p,i),v=r[4],lo=30,hi=80,X=x=>Math.max(0,Math.min(100,(x-lo)/(hi-lo)*100));$('exUni').textContent=J?JOBS[i][0]:UNIS[i][0];$('exPct').textContent=`${J?'内定率':'合格率'} ${pc}%`;$('exStamp').textContent='';$('exStamp').className='';
+  for(const r of ex.r){const [i,pc,ok,n]=r;const u=J?jline(i):udev(p,i),v=r[4],lo=30,hi=80,X=x=>Math.max(0,Math.min(100,(x-lo)/(hi-lo)*100));$('exUni').textContent=J?JOBS[i][0]:UNIS[i][0];$('exPct').textContent=`${J?'内定率':'合格率'} ${pc}%`;$('exStamp').textContent='';$('exStamp').className='';$('exFire').textContent='';
     $('exLine').style.left=X(u)+'%';$('exLineT').textContent=(J?'内定ライン ':'合格ライン ')+u;const F=$('exFill'),N=$('exNum');F.style.background='#ffc93c';
-    const t0=performance.now(),D=1800,st=v-14;let lt=0;await new Promise(res=>{const fr=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);const x=k<1?st+(v-st)*e+(1-k)*(Math.random()-.5)*8:v;N.textContent=x.toFixed(1);F.style.width=X(x)+'%';if(t-lt>70){se('tick');lt=t}if(k<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+    if(r[5]&&!J){$('exFire').textContent=`🔥 本番で火がついた！ 偏差値+${r[5]}`;se('fanfare');await sleep(700)}const t0=performance.now(),D=1800,st=v-14;let lt=0;await new Promise(res=>{const fr=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);const x=k<1?st+(v-st)*e+(1-k)*(Math.random()-.5)*8:v;N.textContent=x.toFixed(1);F.style.width=X(x)+'%';if(t-lt>70){se('tick');lt=t}if(k<1)requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
     F.style.background=ok?'#ff2e6e':'#8a7f93';$('exStamp').textContent=J?(ok?'内定':'不採用'):(ok?'合格':'不合格');$('exStamp').className=ok?'ok':'ng';se(ok?'fanfare':'fail');lst.push(`${esc(J?JOBS[i][0]:UNIS[i][0])}：${v}（ライン${u}）<b>${J?(ok?'内定':'不採用'):(ok?'合格':'不合格')}</b>`);$('exList').innerHTML=lst.join('<br>');await sleep(1100)}
   await sleep(500);$('exOv').hidden=true}
 function buildWheel(){let s='';for(let k=0;k<6;k++){const a0=(k*60-30-90)*Math.PI/180,a1=(k*60+30-90)*Math.PI/180;
@@ -808,7 +828,7 @@ async function wheel(n,p){$('wwho').innerHTML=`<b style="font-size:20px">${esc(p
   const target=-(n-1)*60;rot=rot-(rot%360)+1440+((target%360)+360)%360;g.style.transition='transform 1.4s cubic-bezier(.15,.7,.2,1)';g.style.transform=`rotate(${rot}deg)`;
   await sleep(1450);$('wnum').textContent=n;se('ding');await sleep(650);$('wheelOv').hidden=true}
 function card(e){return new Promise(res=>{const p=S.pl[e.i];const k=KIND[e.k]||KIND.life;const d=e.d||[0,0,0,0];
-  const ch=[[d[0],'万円',''],[d[1],'','幸せ'],[d[2],'','愛情'],[d[3],'','好感度'],[d[4]||0,'','学力']].filter(c=>c[0]).map(c=>`<span class="chip ${c[0]>0?'up':'dn'}">${c[2]}${c[0]>0?'+':''}${c[0]}${c[1]}</span>`).join('');
+  const ch=[[d[0],'万円',''],[d[1],'','幸せ'],[d[2],'','愛情'],[d[3],'','好感度'],[d[4]||0,'','偏差値'],[d[5]||0,'','コミュ力']].filter(c=>c[0]).map(c=>`<span class="chip ${c[0]>0?'up':'dn'}">${c[2]}${c[0]>0?'+':''}${c[0]}${c[1]}</span>`).join('');
   cardSe(e);const sc=(d[0]||0)/10+(d[1]||0)+(d[2]||0)*2+(d[3]||0)*3+(d[4]||0)*.5,good=sc>=10||/成功|内定！|全部内定|合格！|全部合格|大当たり|結婚おめでとう|恋人/.test(e.t)&&sc>=0,bad=!good&&(sc<=-8||/全滅|失敗|敗北|フラれ|振られ/.test(e.t));if(p){if(good)mood(p,'joy');else if(bad)mood(p,'sad');if(d[0]<0)coins(p,d[0]);else if(d[0]>=50)coins(p,d[0])}const o=$('cap');o.innerHTML=`<div class="tags"><span class="tag" style="background:#ff2e6e">${p?age(disp[p.c]??p.p,p)+'歳':''}${p&&grade(p,disp[p.c]??p.p)?'・'+esc(grade(p,disp[p.c]??p.p)):''}</span><span class="tag w">${esc(p?p.n:'')}・${k[0]}</span></div><div class="big">${esc(e.t)}</div><div class="sub">${esc(e.x)}</div><div class="chips">${ch}</div>`;o.hidden=false;o.classList.remove('in','good','bad');void o.offsetWidth;o.classList.add('in');if(good)o.classList.add('good');else if(bad)o.classList.add('bad');
   let done=false;const close=()=>{if(done)return;done=true;o.hidden=true;res()};o.onclick=close;setTimeout(close,p&&mine(p.c)?4200:3400)})}
 let sayKey='',storyOpen=null;
