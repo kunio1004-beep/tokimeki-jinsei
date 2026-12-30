@@ -2,6 +2,6 @@
 
 ブラウザで遊べる、恋愛多めのオリジナル人生ゲームです。2〜6人がオンラインで遊べます。
 
-- 遊ぶ: https://kunio1004-beep.github.io/tokimeki-jinsei/
+- 遊ぶ: https://shibuo1122.github.io/tokimeki-jinsei/
 - 部屋を作り、招待コード（またはリンク）を友達に送れば参加できます。ログインは不要です。
 - 通信はブラウザ同士のP2P（PeerJS）です。ホストの画面がゲームを進行します。
