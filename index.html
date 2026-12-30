@@ -532,7 +532,7 @@ function land(p){
     else if(p.r===2){p.l+=5;ev(p,'stop','結婚の分かれ道','すでに結婚済み。二人で記念写真を撮った')}
     else{ev(p,'stop','結婚の分かれ道','まわりが次々と結婚していく…');setPd(p,'single','どうする？',['独身を謳歌する（幸せ+25・+100万円）','婚活に本気を出す（出会い＋好感度+2）'])}
     break;
-  case '4':ev(p,'stop','住まいの分かれ道','そろそろ落ち着く場所を決めよう');setPd(p,'house','どうする？',['タワマンを買う（頭金-700万円・ローン-120万円/給料日・幸せ+22・最後に1,500〜4,500万円）','戸建てを買う（頭金-400万円・ローン-75万円/給料日・幸せ+18・最後に2,400万円）','賃貸で身軽に（家賃-40万円/給料日・幸せ+12）']);break;
+  case '4':ev(p,'stop','住まいの分かれ道','そろそろ落ち着く場所を決めよう');setPd(p,'house','どうする？',['タワマンを買う（頭金-700万円・ローン-120万円/給料日・幸せ+22・最後に1,500〜4,500万円）','戸建てを買う（頭金-400万円・ローン-75万円/給料日・幸せ+18・最後に1,500万円）','賃貸で身軽に（家賃-40万円/給料日・幸せ+12）']);break;
   case '5':{const rk=p.rk|0,b=p.j<0?50:isV(p)?100+rk*280:isR(p)?300+rk*100:Math.max(150,Math.round(p.s*(2+rk*.35)));p.m+=b;p.rt=1;ev(p,'stop','定年退職',`${p.j>=0&&isV(p)?'会社を売却して':'退職金'}${b}万円。お疲れさまでした！`);setPd(p,'retire','老後をどう過ごす？',['田舎でスローライフ（幸せ+28）',p.r===2?'夫婦で世界一周（-400万円・愛情+25・幸せ+10）':'世界一周旅行（-400万円・幸せ+32）','老後に起業（1〜3で-600〜-100万円、4〜6で+300〜+1,200万円）']);break}
   case 'E':{p.d=++S.fin;const b=[30,20,10][p.d-1]||0;p.h+=b;let x=`${p.d}番目に到着。幸せ+${b}`;if(p.st){const n=roll(),g=p.st*[30,80,140,200,280,450][n-1];p.m+=g;x+=`。株${p.st}口を売って+${g}万円`;p.st=0}const yy=p.it.filter(x=>x==='y').length;if(yy){let g=0;for(let i=0;i<yy;i++)if(Math.random()<.5)g+=900;p.m+=g;p.it=p.it.filter(x=>x!=='y');x+=`。暗号資産は${g?`+${g}万円に！`:'価値ゼロに…'}`}if(p.o===3){p.hv=1500+rnd(31)*100;x+=`。タワマンの査定は${p.hv.toLocaleString()}万円`}if(p.m<0){p.h-=25;x+='。借金が残って幸せ-25'}ev(p,'goal','ゴール！',x);break}
   }}
@@ -685,8 +685,8 @@ function choose(p,k){const pd=S.pd;S.pd=null;
   case 'retire':if(k===0){p.h+=28;ev(p,'life','スローライフ','畑と猫と縁側の日々')}else if(k===1){p.m-=400;if(p.r===2){p.l+=25;p.h+=10;ev(p,'life','世界一周',`${sn(p.t)}と世界一周。二度目の新婚旅行`)}else{p.h+=32;ev(p,'life','世界一周','ひとりで世界一周。友達が各国にできた')}}else{const n=roll(),g=[-600,-300,-100,300,600,1200][n-1];p.m+=g;ev(p,'life','老後に起業',`ルーレット${n}。${g>=0?'事業が当たって':'事業は失敗して'}${g>=0?'+':''}${g}万円`)}break;
   }});
   post(p);if(!S.pd)nextTurn()}
-// 資産点（4,000万円超は半分）＋幸せ＋愛情×1.6・子ども＋キャリア
-function score(p){const as=p.m+(p.o===1?2400:p.o===3?(p.hv||3000):0)+p.it.filter(x=>x==='c').length*100+p.it.filter(x=>x==='g').length*250,sa=Math.round(as>4000?400+(as-4000)/20:as/10),sl=Math.round(p.l*1.6+(p.x|0)*25),sk=Math.round((mydev(p)-40)*1.5+(p.cm|0)*.5+(p.rk|0)*15);return {as,sa,sl,sk,t:sa+p.h+sl+sk}}
+// 資産点（2,000万円まで÷10、超えた分は÷25）＋幸せ＋愛情×1.6・子ども＋キャリア
+function score(p){const as=p.m+(p.o===1?1500:p.o===3?(p.hv||3000):0)+p.it.filter(x=>x==='c').length*100+p.it.filter(x=>x==='g').length*250,sa=Math.round(as>2000?200+(as-2000)/25:as/10),sl=Math.round(p.l*1.6+(p.x|0)*25),sk=Math.round((mydev(p)-40)*1.5+(p.cm|0)*.5+(p.rk|0)*15);return {as,sa,sl,sk,t:sa+p.h+sl+sk}}
 
 /* ---------- networking ---------- */
 function peerRoom(){return {p2p:true,join(c){const pid='tokimeki-jinsei-'+c,L={},PC=[],CC=[];let peer=null,conns=[],hc=null,dead=false;
@@ -1002,7 +1002,7 @@ async function review(){reviewing=true;renderHead();const ord=S.pl.slice().sort(
 function story(c){storyOpen=c;const p=S.pl.find(q=>q.c===c);if(!p)return;const L=LIFE[c]||{e:[],s:[]};const items=[...L.e.map(x=>[x[0],x[1],0]),...L.s.map(x=>[x[0],x[1],1])].sort((a,b)=>a[0]-b[0]||a[2]-b[2]);const O=ORIG[p.og],T=TRAIT[p.tr];
   $('endOv').innerHTML=`<div class="lob res story"><p class="legend">${2014}年生まれ・${O?O[0]:''}・${T?T[0]:''}</p><h1>${esc(p.n)}の人生</h1><p class="lead"><b>${esc(lifeTitle(p))}</b></p><ol class="tl">${items.map(x=>`<li class="${x[2]?'say':''}"><span>${x[0]}歳</span>${x[2]?'「'+esc(x[1])+'」':esc(x[1])}</li>`).join('')}</ol>${L.e.length?'':'<p class="note">年表を受信中…</p>'}<div class="row"><button class="ghost" id="stBack">結果発表に戻る</button></div></div>`;$('stBack').onclick=()=>{storyOpen=null;showEnd(true)}}
 function showEnd(quiet){if(!S)return;if(!quiet)se('fanfare');const rk=S.pl.map(p=>({p,s:score(p)})).sort((a,b)=>b.s.t-a.s.t);const mx=Math.max(1,...rk.map(r=>Math.max(0,r.s.sa)+Math.max(0,r.p.h)+Math.max(0,r.s.sl)+Math.max(0,r.s.sk)));
-  const o=$('endOv');o.innerHTML=`<div class="lob res"><h1>結果発表</h1><p class="legend"><span style="color:#e0a800">■</span> 資産（4,000万円まで÷10、超えた分は÷20）　<span style="color:#3aa0d0">■</span> 幸せ　<span style="color:#ff2e6e">■</span> 愛情×1.6＋子ども×25　<span style="color:#8e6bd8">■</span> キャリア（偏差値・コミュ力・役職）</p>
+  const o=$('endOv');o.innerHTML=`<div class="lob res"><h1>結果発表</h1><p class="legend"><span style="color:#e0a800">■</span> 資産（2,000万円まで÷10、超えた分は÷25）　<span style="color:#3aa0d0">■</span> 幸せ　<span style="color:#ff2e6e">■</span> 愛情×1.6＋子ども×25　<span style="color:#8e6bd8">■</span> キャリア（偏差値・コミュ力・役職）</p>
   ${rk.map((r,i)=>`<div class="rk"><div class="no">${i+1}</div><div><b>${esc(r.p.n)}</b><div class="rel">資産${r.s.as}万${r.p.o===1||r.p.o===3?'（家込み）':''}・幸せ${r.p.h}・愛情${r.p.l}${r.p.x?`・子ども${r.p.x}人`:''}・${r.p.j>=0?esc(rkN(r.p)[r.p.rk|0]):'学生'}・${r.p.r===2?'既婚':r.p.r===1?'恋人あり':'おひとりさま'}</div></div><b style="font-size:22px">${r.s.t}点</b><button class="x" data-st="${esc(r.p.c)}" style="grid-column:2/4;justify-self:start">${esc(r.p.n)}の人生をふりかえる</button>
   <div class="rel" style="grid-column:2/4">内訳：資産${r.s.sa}＋幸せ${r.p.h}＋愛情・家族${r.s.sl}＋キャリア${r.s.sk}</div><div class="bar"><span style="width:${Math.max(0,r.s.sa)/mx*100}%;background:#ffc93c"></span><span style="width:${Math.max(0,r.p.h)/mx*100}%;background:#3aa0d0"></span><span style="width:${Math.max(0,r.s.sl)/mx*100}%;background:#ff2e6e"></span><span style="width:${Math.max(0,r.s.sk)/mx*100}%;background:#8e6bd8"></span></div></div>`).join('')}
   <div class="row"><button class="ghost" id="endClose">盤面に戻る</button>${isHost?'<button class="pri" id="endAgain">もう一度遊ぶ</button>':''}</div></div>`;o.hidden=false;
