@@ -369,11 +369,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const ON_CLAUDE=/(^|\.)claude\.ai$|claudeusercontent|claude\.site/.test(location.hostname)||location.protocol==='file:';const BASE=ON_CLAUDE?'https://claude.ai/artifact/THzV3zG1xvVqndyX2NMA6P':location.origin+location.pathname;
 const COLORS=['#ec4899','#2f7cf6','#f5a300','#0f9e88','#8e44ff','#ff6a2b'];
 const sp_=x=>x.split(' ').flatMap(t=>/\d/.test(t)?[t]:t.split(''));
-const SEG={A:sp_('S MQ 6 QMDJ 8 QMJ 9 QMDQJPMQXLJQDMJP 7 QJMQJKQMDJPQJXQLMQGQMDJPQJMXQDLMQ 1'),T:sp_('TYMTMPKTY 2 PTDBXDTKPLDYMPTMB'),N:sp_('NWMNMPDNW 2 PNDFXDNPWLDFMPNMW'),C:sp_('3 PDDKBWFPYLGBDC 4 PFBKDFYPDBFWLPDB 5 FWBYFLKWF E')};
-const BOARD=[...SEG.A,...SEG.T,...SEG.N,...SEG.C],IX1=SEG.A.length-1,T0=SEG.A.length,N0=T0+SEG.T.length,C0=N0+SEG.N.length,BV='13';
+const SEG={A:sp_('S MQDJQMLQP 8 QMDJQLMXQ 9 MDQJPQKLJD 7 QMDJLQPXQM 6 DJQLMKQGDJ 10 QMLDQJPXQ 1'),T:sp_('TYMTMPKTY 2 PTDBXDTKPLDYMPTMB'),N:sp_('NWMNMPDNW 2 PNDFXDNPWLDFMPNMW'),C:sp_('3 PDDKBWFPYLGBDC 4 PFBKDFYPDBFWLPDB 5 FWBYFLKWF E')};
+const BOARD=[...SEG.A,...SEG.T,...SEG.N,...SEG.C],IX1=SEG.A.length-1,T0=SEG.A.length,N0=T0+SEG.T.length,C0=N0+SEG.N.length,BV='14';
 const SEGOF=i=>i<T0?'A':i<N0?'T':i<C0?'N':'C';
 function nx(i,p){if(i===IX1)return p&&p.ct===2?N0:T0;if(i===N0-1||i===C0-1)return C0;return Math.min(BOARD.length-1,i+1)}
-const TI={S:['発','#fde047'],P:['給','#ffb400'],M:['出','#ff9ec0'],D:['デ','#ff7aa8'],G:['贈','#ff9d6b'],B:['!','#4a3b52','#fff'],W:['和','#7cc7ec'],L:['♥','#ff4f8b','#fff'],C:['告','#e0245e','#fff'],F:['生','#a98be6','#fff'],K:['店','#2bb3a3','#fff'],Y:['¥','#f2c200'],J:['学','#2f5fb3','#fff'],Q:['日','#8fb8de','#fff'],T:['都','#ff2e9a','#fff'],N:['潟','#3aa36b','#fff'],1:['コース'],6:['部活選び'],8:['宿泊研修'],9:['スキー合宿'],7:['44km'],X:['別','#6b5b7b','#fff'],2:['就職'],3:['結婚'],4:['住まい'],5:['定年'],E:['ゴール','#fde047']};
+const TI={S:['発','#fde047'],P:['給','#ffb400'],M:['出','#ff9ec0'],D:['デ','#ff7aa8'],G:['贈','#ff9d6b'],B:['!','#4a3b52','#fff'],W:['和','#7cc7ec'],L:['♥','#ff4f8b','#fff'],C:['告','#e0245e','#fff'],F:['生','#a98be6','#fff'],K:['店','#2bb3a3','#fff'],Y:['¥','#f2c200'],J:['学','#2f5fb3','#fff'],Q:['日','#8fb8de','#fff'],T:['都','#ff2e9a','#fff'],N:['潟','#3aa36b','#fff'],1:['コース'],8:['宿泊研修'],9:['語学研修'],7:['44km'],6:['豪州研修'],10:['六煌祭'],X:['別','#6b5b7b','#fff'],2:['就職'],3:['結婚'],4:['住まい'],5:['定年'],E:['ゴール','#fde047']};
 const UNIS=[['東京大学',70,1],['早稲田大学',67.5,1],['慶應義塾大学',67.5,1],['上智大学',65,1],['明治大学',60,1],['青山学院大学',60,1],['中央大学',57.5,1],['法政大学',57.5,1],['東洋大学',52.5,1],['日本大学',50,1],['帝京大学',45,1],['新潟大学',52.5,2],['新潟県立大学',52.5,2],['長岡造形大学',45,2],['新潟薬科大学',42.5,2],['新潟医療福祉大学',42.5,2],['新潟国際情報大学',40,2],['新潟大学・医学部',65,2,'r'],['長岡技術科学大学',55,2,'r']];
 
 function jline(j){return JOBS[j][6]||45}function jpow(p){const b=p.un>=0?UNIS[p.un][1]*.55+mydev(p)*.45:mydev(p)-4;return Math.round((b+Math.max(0,Math.min(7,((p.cm|0)-30)*.1)))*10)/10}
@@ -534,19 +534,14 @@ const CMUL=[[0.8,1.35],[1.1,1.1],[1.35,0.8]];const ccat=p=>SPORTS.includes(p.cl)
 const gr=(...g)=>p=>g.includes(grd(p.p));
 const MSS=[
 ['席替え','席替えで{t}の隣になった',{a:1,h:3},crush],
-['ブリティッシュヒルズ','2年次のブリティッシュヒルズ語学研修。英語だけの2日間',{g:5,h:5},gr(2)],
-['ブリティッシュヒルズ','ブリティッシュヒルズの夜、{t}と星を見た',{a:2},p=>crush(p)&&grd(p.p)===2],
 ['学年別登山','学年別登山で山頂に到着。足はガクガク',{h:8,g:1}],
 ['学習合宿','3年次の学習合宿。朝から晩まで勉強漬け',{g:6,h:-5},gr(3)],
-['前期課程修了','前期課程を修了。後期課程へ進級！',{h:5},gr(3)],
-['オーストラリア研修','4年次のオーストラリア海外研修。ホストファミリーと大の仲良しに',{g:5,h:10,m:-30},gr(4)],
-['オーストラリア研修','オーストラリアの空港で{t}と写真を撮った',{a:2},p=>crush(p)&&grd(p.p)===4],
 ['職場体験','職場体験で社会の厳しさを知った',{g:3,h:-2},gr(2,3)],
 ['英語の先生','小学校で英語指導体験。子どもたちに大人気',{g:2,h:10}],
-['課題研究','課題研究の発表で先生に褒められた',{g:6},gr(4,5)],
-['課題研究','課題研究のデータが消えた。徹夜で作り直し',{g:3,h:-8},gr(4,5)],
-['大学オープンキャンパス','東北大学・新潟大学のオープンキャンパスへ。将来が少し見えた',{g:4,h:3},gr(4,5)],
-['学習合宿','6年次前の学習合宿。受験モード突入',{g:6,h:-5},gr(5)],
+['課題研究','課題研究の発表で先生に褒められた',{g:6},gr(4,5,6)],
+['課題研究','課題研究のデータが消えた。徹夜で作り直し',{g:3,h:-8},gr(4,5,6)],
+['大学オープンキャンパス','東北大学・新潟大学のオープンキャンパスへ。将来が少し見えた',{g:4,h:3},gr(4,5,6)],
+['受験直前講習','6年次の受験直前講習。受験モード突入',{g:6,h:-5},gr(6)],
 ['生徒会選挙','生徒会選挙に立候補。演説で噛んだけど当選！',{h:8,g:2}],
 ['委員会','六碧祭実行委員に。準備が大変すぎる',{h:3,g:-1}],
 ['バレンタイン','バレンタイン。{t}の机に…入れられなかった',{h:-3},crush],
@@ -567,14 +562,11 @@ const MSS=[
 
 ['朝テスト','朝テストで満点！',{g:5,h:3}],
 ['追試決定','朝テストの範囲を勘違い。追試が決定',{g:-2,h:-5}],
-['体験宿泊研修','体験宿泊研修で同じ班の仲間と打ち解けた',{h:10}],
 ['学年別登山','学年別登山で山頂に到着。足はガクガク',{h:8,g:1}],
 ['六煌祭','六煌祭（体育大会）のリレーでアンカーに。大逆転！',{h:12}],
 ['六煌祭','六煌祭で{t}の応援が聞こえた気がした',{a:1,h:5},crush],
 ['六碧祭','六碧祭（文化祭）の準備で{t}と夜まで二人きり',{a:2},crush],
 ['六碧祭','六碧祭のクラス展示が大成功',{h:10}],
-['ブリティッシュヒルズ','ブリティッシュヒルズ語学研修で英語だけの2日間',{g:5,h:5}],
-['オーストラリア研修','オーストラリア海外研修でホストファミリーと大の仲良しに',{g:5,h:10,m:-30}],
 ['学習合宿','学習合宿で朝から晩まで勉強漬け',{g:6,h:-5}],
 ['英検合格','英検に合格！',{g:6}],
 ['漢検','漢検に挑戦。「薔薇」が書けずに散った',{g:2,h:-3}],
@@ -687,7 +679,7 @@ function confess(p){
   else{p.a=Math.max(1,p.a-2);p.h-=5;ev(p,'conf','ごめんなさい',`成功率${pc}%だった。${nm}「友達でいたいな」…でもあきらめない`)}}
 function wed(p){p.r=2;p.ks=[];p.m+=cut(p,-250);p.l+=25;p.h+=12;let s=`${stars(p.t)}${fn(p.t)}と結婚！式に250万円。ご祝儀：${transfer(p,30)}。${HHI[star(p.t)]?`共働きで世帯収入が給料日ごとに+${HHI[star(p.t)]}万円。`:''}`;if(roll()===1){p.h-=10;s+='元恋人が式に乱入！それでも二人の愛は揺るがない'}ev(p,'stop','結婚おめでとう',s)}
 function land(p){
-  const t=BOARD[p.p];if(/[1235E]/.test(t)&&ASK[age(p.p)])p.q=age(p.p);
+  const t=BOARD[p.p];if(/^[1235E]$/.test(t)&&ASK[age(p.p)])p.q=age(p.p);
   switch(t){
   case 'P':{const s=pay(p);const kid=p.j<0&&!p.u&&p.un<0;if(p.j>=0&&!p.rt&&!/倒産/.test(payTxt))p.pg=1;ev(p,'pay',kid?'おこづかい日':p.j<0?'バイト代':'給料日',payTxt+`${kid?'おこづかい':'手取り'}${s}万円`+(homeCost(p)?`（${p.o===2?'家賃':'住宅ローン'}-${homeCost(p)}万円込み）`:'')+(p.m-s<0?'（借金の利息8%込み）':''));break}
   case 'Y':drawCard(p,SEGOF(p.p)==='T'?TOKY:MON,'money');break;
@@ -713,16 +705,17 @@ function land(p){
     else if(p.sg){p.h+=3;ev(p,'warm','ひとりの夜','告白の名所を、ひとりでのんびり散歩した')}
     else{p.h-=3;ev(p,'conf','告白する相手がいない','鏡の自分に「好きだよ」と言ってみた')}
     break;
-  case '6':ev(p,'school','部活選び','運動部・文化部・無所属から選ぼう。何部になるかは運しだい');setPd(p,'ctype','どれにする？（何部になるかはランダム）',['運動部（コミュ力の伸び×1.35・学力×0.8）','文化部（学力・コミュ力の伸び×1.1）','無所属・帰宅部（学力の伸び×1.35・コミュ力×0.8）']);break;
-  case '8':ev(p,'school','宿泊研修（全員ストップ）','1年次の宿泊研修。何をして過ごす？');setPd(p,'camp','宿泊研修で何をする？',['アスレチックに挑戦（成功でコミュ力UP）','飯ごう炊さんで班長をやる（成功で学力とコミュ力UP）',keeps(p).length||p.r>0?'友達とおしゃべり（恋バナで盛り上がる？）':'友達とおしゃべり（好きなタイプの話）','消灯後に枕投げ（成功で幸せ大、見つかると全部ダウン）']);break;
-  case '9':{p.h+=10;addC(p,3);let x='1年次のスキー合宿。転んでばかりでも、みんなで笑った。幸せ+10・コミュ力+3';if(crush(p)&&roll()>=4){p.a=Math.min(amx(p.t),p.a+1);x+=`。リフトで${sn(p.t)}と隣になった！好感度+1`}ev(p,'school','スキー合宿（全員ストップ）',x);checkFull(p);break}
+  case '8':ev(p,'school','宿泊研修・スキー合宿（1年次）','春は宿泊研修、冬はスキー合宿。1年目の思い出づくり、何に打ち込む？');setPd(p,'camp','何に打ち込む？',['アスレチックに挑戦（成功でコミュ力UP）','飯ごう炊さんで班長をやる（成功で学力とコミュ力UP）',hasG(p)?'友達とおしゃべり（恋バナで盛り上がる？）':'友達とおしゃべり（好きなタイプの話）','消灯後に枕投げ（成功で幸せ大、見つかると全部ダウン）',`スキーで上級コースに挑む（成功で幸せとコミュ力UP${hasG(p)?'・好感度も？':''}）`]);break;
+  case '9':ev(p,'school','ブリティッシュヒルズ語学研修（2年次）','中世の英国のような館で、英語だけの2日間がはじまる');setPd(p,'bh','語学研修をどう過ごす？',['英語だけで話し抜く（3以上で学力+6・コミュ力+4・幸せ+5）','みんなで楽しく学ぶ（学力+3・コミュ力+2・幸せ+5）',...(hasG(p)?['夜、気になるあの子と星を見る（好感度UP・幸せ+4）']:[])]);break;
   case 'X':breakup(p);break;
-  case '7':{const n=roll()+(p.cl===0?3:0)+(SPORTS.includes(p.cl)&&p.cl!==0?1:0);const km=Math.min(44,14+n*5);p.cw=km;let x=`9月のチャレンジウォーク44km。ルーレット${n}${p.cl===0?'（陸上部+3）':''}で${km}km`;
+  case '7':{const n=roll()+(p.cl===0?3:0)+(SPORTS.includes(p.cl)&&p.cl!==0?1:0);const km=Math.min(44,14+n*5);p.cw=km;let x=`3年次のチャレンジウォーク44km。ルーレット${n}${p.cl===0?'（陸上部+3）':''}で${km}km`;
     if(km>=44){p.h+=12;addG(p,2);x+='、完歩！'}else{p.h+=Math.round(km/6);x+='地点でリタイア'}
     if(crush(p)&&roll()>3){p.a=Math.min(amx(p.t),p.a+2);x+=`。${sn(p.t)}とずっと並んで歩いた`}
     const rk=S.pl.filter(q=>q.cw).sort((a,b)=>b.cw-a.cw);x+=`。記録：${rk.map(q=>`${q.n} ${q.cw}km`).join('、')}`;
     if(rk[0]===p&&rk.length>1){p.h+=5;x+='（今のところトップ！幸せ+5）'}
-    ev(p,'school','チャレンジウォーク',x);checkFull(p);break}
+    p.h+=5;x+='。春には前期課程修了式。幸せ+5';ev(p,'school','チャレンジウォーク44km＆修了式',x);transferCheck(p);checkFull(p);break}
+  case '6':ev(p,'school','オーストラリア海外研修（4年次）','高校生になって初めての海外。ホームステイ先と自由時間、どちらを大切にする？');setPd(p,'aus','オーストラリアでどう過ごす？',['ホストファミリーと交流（-30万円・学力+4・コミュ力+5・幸せ+6）',hasG(p)?'自由行動に誘う（-30万円・幸せ+8・3以上で好感度大UP）':'自由行動で街を歩く（-30万円・幸せ+14・コミュ力+2）']);break;
+  case '10':ev(p,'school','六煌祭・六碧祭か、学習合宿か（5年次）','体育大会と文化祭の主役になるか、受験に向けて合宿にこもるか');setPd(p,'fest','5年次、どちらに全力を注ぐ？',[`行事に全力（コミュ力+8・幸せ+10${hasG(p)?'・好感度大UP':''}）`,'学習合宿で猛勉強（学力+10・幸せ-3）']);break;
   case '1':{ev(p,'stop','大学受験',`あなたの偏差値は${mydev(p)}。文系か理系か、それとも就職か`);setPd(p,'uni','進路を選ぼう',['文系で受験（弁護士や商社など）',`理系で受験（医者やエンジニアなど・少しだけ難しい）`,'卒業してすぐ就職（+120万円）']);break}
   case '2':{if(p.j>=0){const kk=isF(p);p.s+=kk?15:25;p.h+=5;addC(p,3);ev(p,'stop',kk?'バイト歴4年':'社会人4年目',kk?`大卒組が就活中、こっちはバイトリーダー。給料+15万円（${p.s}万円）`:`大卒組が就活中、こっちは現場で4年鍛えた先輩。給料+25万円（${p.s}万円）・コミュ力+3`);break}startJobs(p);break}
   case '3':
@@ -734,7 +727,7 @@ function land(p){
   case '5':{const rk=p.rk|0,b=p.j<0?50:isV(p)?100+rk*280:isR(p)?300+rk*100:Math.max(150,Math.round(p.s*(2+rk*.35)));p.m+=b;p.rt=1;ev(p,'stop','定年退職',`${p.j>=0&&isV(p)?'会社を売却して':'退職金'}${b}万円。お疲れさまでした！`);setPd(p,'retire','老後をどう過ごす？',['田舎でスローライフ（幸せ+28）',p.r===2?'夫婦で世界一周（-400万円・愛情+25・幸せ+10）':'世界一周旅行（-400万円・幸せ+32）','老後に起業（1〜3で-600〜-100万円、4〜6で+300〜+1,200万円）']);break}
   case 'E':{p.d=++S.fin;const b=GOALB[p.d-1]||0;p.h+=b;let x=`${p.d}番目に到着。幸せ+${b}`;if(p.st){const n=roll(),g=p.st*[30,80,140,200,280,450][n-1];p.m+=g;x+=`。株${p.st}口を売って+${g}万円`;p.st=0}const yy=p.it.filter(x=>x==='y').length;if(yy){let g=0;for(let i=0;i<yy;i++)if(Math.random()<.5)g+=900;p.m+=g;p.it=p.it.filter(x=>x!=='y');x+=`。暗号資産は${g?`+${g}万円に！`:'価値ゼロに…'}`}if(p.o===3){p.hv=1000+roll()*580;x+=`。タワマンの査定は${p.hv.toLocaleString()}万円`}if(p.m<0){p.h-=25;x+='。借金が残って幸せ-25'}ev(p,'goal','ゴール！',x);break}
   }}
-function diffWrap(p,f){const b=[p.m,p.h,p.l,p.a,p.g|0,p.cm|0],q=S.eq;f();if(p.tr===0&&p.h<b[1])p.h+=Math.round((b[1]-p.h)*.2);hist(p);if(S.ev&&S.ev.q>q&&S.ev.i===S.pl.indexOf(p))S.ev.d=[p.m-b[0],p.h-b[1],p.l-b[2],p.a-b[3],Math.round((devOf(p.g)-devOf(b[4]))*10)/10,(p.cm|0)-b[5]]}
+function diffWrap(p,f){const b=[p.m,p.h,p.l,p.a,p.g|0,p.cm|0],q=S.eq,tq=S.tr?S.tr.q:0;f();if(p.tr===0&&p.h<b[1])p.h+=Math.round((b[1]-p.h)*.2);hist(p);if(S.ev&&S.ev.q>q&&S.ev.i===S.pl.indexOf(p))S.ev.d=[p.m-b[0],p.h-b[1],p.l-b[2],(S.tr?S.tr.q:0)!==tq?0:p.a-b[3],Math.round((devOf(p.g)-devOf(b[4]))*10)/10,(p.cm|0)-b[5]]}
 function nextTurn(){const n=S.pl.length,ys=[];for(let k=1;k<=n;k++){const j=(S.tu+k)%n;if(!S.pl[j].d){yosei(ys);S.tu=j;return}ys.push(j)}S.ph='end';log('全員ゴール！結果発表')}
 const RANKS=['平社員','主任','係長','課長','部長','役員','社長'],FRK=['バイト','バイトリーダー','時間帯責任者','店長代理','店長','エリア長','オーナー'];
 const rkN=p=>p.j<0?RANKS:isV(p)?VENT:JOBS[p.j][0]==='フリーター'?FRK:RANKS;
@@ -846,11 +839,13 @@ const SLN=new Set();{const n1=14,n2=12,q=[];for(let k=0;k<n1;k++)SLN.add(Math.ma
 const YOSEI=[35,3],GOALB=[22,14,7,0,0,0];
 function yosei(ids){if(!ids.length)return;ids.forEach(i=>{const p=S.pl[i];p.m+=YOSEI[0];p.h+=YOSEI[1]});S.yo=[(S.yo?S.yo[0]:0)+1,...ids];log(`余生ボーナス：${ids.map(i=>S.pl[i].n).join('・')}　年金・配当+${YOSEI[0]}万円、趣味や孫との時間で幸せ+${YOSEI[1]}`)}
 function doSpin(p){if(smo(p)===1)p.h-=2;{const m=smo(p);if(m===1)tend(p,-.4);if(m===2)tend(p,.4);if(m===3)tend(p,0,0,-.4,0)}if(p.rw){p.rw=0;diffWrap(p,()=>{p.h-=2;ev(p,'school','予備校の1年',`朝から晩まで自習室。スロットを2回回せる！`)});p.ws=(p.ws|0)+2;p.rw2=1;p.xe=1;post(p);if(!S.pd)nextTurn();return}
-  const n=roll(),f=p.p,a0=age(p.p,p),gf=SEGOF(f)==='A'?grd(f):9;let paid=0,sl=0;
+  const n=roll(),f=p.p,a0=age(p.p,p);let paid=0,sl=0;
   for(let k=0;k<n;k++){p.p=nx(p.p,p);if(SLN.has(p.p))sl++;const t=BOARD[p.p];if(t==='E'||/\d/.test(t))break;if(t==='P'&&k<n-1){paid+=pay(p);if(/！|…/.test(payTxt))log(`${p.n}：${payTxt}`)}}
   if(paid)log(`${p.n}：給料日を通過 ${paid>=0?'+':''}${paid}万円`);
   S.sp={q:++S.sq,i:S.pl.indexOf(p),n,f,t:p.p,y:paid};
-  if(gf<=3&&(SEGOF(p.p)!=='A'||grd(p.p)>=4))transferCheck(p);diffWrap(p,()=>land(p));p.ws=p.d?0:(p.ws|0)+sl;if(p.r===0&&!p.sg&&/[JMLWBFTNKGQ6789]/.test(BOARD[p.p])&&keeps(p).some(x=>x[1]>=Math.ceil(amx(x[0])*.4)))p.cf=1;post(p);if(!S.pd)nextTurn()}
+  diffWrap(p,()=>land(p));p.ws=p.d?0:(p.ws|0)+sl;if(p.r===0&&!p.sg&&/^([JMLWBFTNKGQ6789]|10)$/.test(BOARD[p.p])&&keeps(p).some(x=>x[1]>=Math.ceil(amx(x[0])*.4)))p.cf=1;post(p);if(!S.pd)nextTurn()}
+// 部活選びは入学式のあと、最初のルーレットより前に全員が順番に行う（手番は使わない）
+function clubNext(){const j=S.pl.findIndex(p=>p.cl<0);if(j<0){S.tu=0;log(`ゲームスタート！最初は${S.pl[0].n}`);return}S.tu=j;setPd(S.pl[j],'ctype','部活はどれにする？（何部になるかはランダム）',['運動部（コミュ力の伸び×1.35・学力×0.8）','文化部（学力・コミュ力の伸び×1.1）','無所属・帰宅部（学力の伸び×1.35・コミュ力×0.8）'])}
 function choose(p,k){const pd=S.pd;S.pd=null;
   diffWrap(p,()=>{switch(pd.k){
   case 'ctype':{const c=k===2?10:pick(k===0?SPORTS:CULT);p.cl=c;p.h+=3;if(c===6)addG(p,3);ev(p,'school',k===2?'帰宅部に決定':`${CLUBS[c][0]}に入部！`,`${CLUBS[c][1]}。${['運動部','文化部','無所属'][k]}の6年間が始まる`);life(p,k===2?'帰宅部を選ぶ':`${CLUBS[c][0]}に入部`);break}
@@ -861,8 +856,14 @@ function choose(p,k){const pd=S.pd;S.pd=null;
   case 'camp':{const n=roll();if(k===0){const m=n+Math.floor((p.cm|0)/30);if(m>=3){addC(p,4);p.h+=6;ev(p,'school','アスレチック成功！',`ルーレット${m}。最難関コースを突破して班のヒーローに。コミュ力+4`)}else{p.h-=3;addC(p,1);ev(p,'school','アスレチック失敗…',`ルーレット${m}。ネットから落ちて泥だらけ。でも笑い話になった`)}}
     else if(k===1){if(n>=3){addG(p,3);addC(p,2);p.h+=6;ev(p,'school','カレー大成功！',`ルーレット${n}。班長として段取りばっちり。学力+3・コミュ力+2`)}else{p.h-=3;ev(p,'school','カレーが焦げた…',`ルーレット${n}。水の量をまちがえた。でも完食した`)}}
     else if(k===2){const L=[...(p.r===1?[[p.t,0]]:[]),...keeps(p)];if(L.length){const t=pick(L)[0],r=upG(p,1,t);p.h+=5;ev(p,'love','恋バナで盛り上がる',`${sn(t)}の話で夜ふかし。うわさが本人に届いて${r}`)}else{p.h+=6;addC(p,2);ev(p,'school','夜ふかしトーク','好きなタイプの話で朝まで。友情が深まった。コミュ力+2')}}
+    else if(k===4){if(n>=3){p.h+=12;addC(p,3);const u=hasG(p)&&n>=4?`。リフトで隣になって${upG(p,1)}`:'';ev(p,'school','スキー上級コース制覇！',`ルーレット${n}。転んでも起きて滑りきった。コミュ力+3${u}`)}else{p.h+=3;addC(p,1);ev(p,'school','雪だるまになった…',`ルーレット${n}。スキー合宿は転んでばかり。みんなで大笑い`)}}
     else{if(n>=4){p.h+=15;ev(p,'school','伝説の枕投げ！',`ルーレット${n}。先生に見つからず、学年の伝説に。幸せ+15`)}else{p.h-=15;p.g=Math.max(0,p.g-3);p.cm=Math.max(0,p.cm-2);ev(p,'black','先生に見つかった…',`ルーレット${n}。廊下で正座して説教。幸せ-15・学力とコミュ力も少しダウン`)}}
     checkFull(p);break}
+  case 'bh':{const n=roll();if(k===0){if(n>=3){addG(p,6);addC(p,4);p.h+=5;ev(p,'school','英語チャレンジ成功！',`ルーレット${n}。身ぶり手ぶりも総動員して話し抜いた。学力+6・コミュ力+4`)}else{addG(p,2);p.h-=3;ev(p,'school','英語が出てこない…',`ルーレット${n}。「イエス」しか言えなかった。でも耳は慣れた。学力+2`)}}
+    else if(k===1){addG(p,3);addC(p,2);p.h+=5;ev(p,'school','笑顔の語学研修','紅茶とスコーンで英会話。学力+3・コミュ力+2')}else{p.h+=4;ev(p,'love','館の上の星空',`消灯前のひととき、二人で夜空を見上げた。${upG(p,1)}`)}checkFull(p);break}
+  case 'aus':{const n=roll();p.m-=30;if(k===0){addG(p,4);addC(p,5);p.h+=6;ev(p,'warm','ホストファミリーと大の仲良しに','裏庭でバーベキュー。別れの朝はみんなで泣いた。オーストラリアに家族ができた')}
+    else if(hasG(p)){p.h+=8;const u=upG(p,n>=3?2:1);ev(p,'love',n>=3?'オーストラリアの海辺で急接近！':'オーストラリアの街を散歩',`ルーレット${n}。${n>=3?'夕日の海で写真を撮った':'道に迷って時間切れ。それも思い出'}。${u}`)}else{p.h+=14;addC(p,2);ev(p,'school','オーストラリアで自由行動','コアラを抱いて、海を眺めて、友達と笑い通しの一日')}checkFull(p);break}
+  case 'fest':if(k===0){addC(p,8);p.h+=10;const u=hasG(p)?upG(p,2):'';ev(p,u?'love':'school','六煌祭・六碧祭の主役に！',`リレーのアンカーもステージも全力。学校中の人気者になった。${u}`)}else{addG(p,10);p.h-=3;ev(p,'school','学習合宿をやりきった','朝から晩まで机に向かい、受験前に大きく前進。学力+10')}checkFull(p);break;
   case 'daily':{const r=DAILY[pd.j].ch(p,k);p.cm=Math.max(0,p.cm|0);ev(p,DAILY[pd.j].k||'school',r[0],r[1]);checkFull(p);break}
   case 'slot':spinSlot(p);if(!p.ws)p.rw2=0;break;
   case 'promo':if(isV(p))tend(p,-1,0,-1,0);else tend(p,-1,0,k===1?-2:1,0);promo(p,k);break;
@@ -894,7 +895,7 @@ function choose(p,k){const pd=S.pd;S.pd=null;
   case 'debt':{if(pd.o.length===3&&k===0){const c=p.it.filter(x=>x==='c').length,h=p.o===3?1500:p.o===1?1000:0,g=h+c*100;p.m+=g;p.it=p.it.filter(x=>x!=='c');if(h){p.o=2;life(p,'家を手放す')}ev(p,'stop','家や車を手放した',`売却額は${g.toLocaleString()}万円。${h?'これからは賃貸ぐらし。':''}借金を減らして出直しだ`)}else if(k===pd.o.length-2){p.h-=15;p.m+=250;tend(p,-1);ev(p,'stop','休日返上で副業','昼も夜も働いて、まずは250万円を返した')}else ev(p,'stop','そのまま耐える','歯を食いしばって、嵐が過ぎるのを待つ');break}
   case 'retire':tend(p,[0,1,-2][k],[2,-3,0][k],[2,0,-3][k],[0,3,-1][k]);if(k===0){p.h+=28;ev(p,'life','スローライフ','畑と猫と縁側の日々')}else if(k===1){p.m-=400;if(p.r===2){p.l+=25;p.h+=10;ev(p,'life','世界一周',`${sn(p.t)}と世界一周。二度目の新婚旅行`)}else{p.h+=32;ev(p,'life','世界一周','ひとりで世界一周。友達が各国にできた')}}else{const n=roll(),g=[-600,-300,-100,300,600,1200][n-1];p.m+=g;ev(p,'life','老後に起業',`ルーレット${n}。${g>=0?'事業が当たって':'事業は失敗して'}${g>=0?'+':''}${g}万円`)}break;
   }});
-  post(p);if(!S.pd)nextTurn()}
+  if(pd.k==='ctype'){clubNext();return}post(p);if(!S.pd)nextTurn()}
 // 資産点（2,000万円まで÷10、超えた分は÷25）＋幸せ＋愛情×1.6・子ども＋キャリア
 function score(p){const as=p.m+(p.o===1?1500:p.o===3?(p.hv||3030):0)+p.it.filter(x=>x==='c').length*100+p.it.filter(x=>x==='g').length*280,sa=Math.round(as>2000?200+(as-2000)/25:as/10),sl=Math.round(p.l*1.6+(p.x|0)*25),sk=Math.max(0,Math.round((mydev(p)-40)*1.5+(p.cm|0)*.5+(p.rk|0)*15));return {as,sa,sl,sk,t:sa+p.h+sl+sk}}
 
@@ -940,7 +941,7 @@ function hostAct(a,local){
   if(a.type==='choose'){if(!S.pd||a.v!==S.v)return;const p=S.pl[S.pd.i];const k=a.k|0;if(!p||p.c!==c||k<0||k>=S.pd.o.length)return;choose(p,k);broadcast();return}
   if(a.type==='mode'){const p=S.pl.find(q=>q.c===c),k=a.k|0;if(S.ph!=='play'||!p||p!==S.pl[S.tu]||!canSM(p)||k<0||k>3||p.sm===k)return;p.sm=k;log(`${p.n}：生き方を「${SM[k][0]}」に`);broadcast();return}
   if(a.type==='ent'){if(S.ph!=='ent')return;const p=S.pl.find(q=>q.c===c);if(!p||p.ir)return;p.ir=roll();p.nb=rnd(3);if(p.nb===0)addC(p,6);else if(p.nb===1)addG(p,6);else p.nbx=meet(p,1);log(`${p.n}：入学式ルーレット${p.ir}`);
-    if(S.pl.every(q=>q.ir)){S.pl.sort((x,y)=>y.ir-x.ir);S.ph='play';S.tu=0;log(`ゲームスタート！最初は${S.pl[0].n}`)}broadcast();return}
+    if(S.pl.every(q=>q.ir)){S.pl.sort((x,y)=>y.ir-x.ir);S.ph='play';clubNext()}broadcast();return}
   if(!local)return;
   if(a.type==='start'&&S.ph==='lobby'&&S.pl.length){for(let i=S.pl.length-1;i>0;i--){const j=rnd(i+1);[S.pl[i],S.pl[j]]=[S.pl[j],S.pl[i]]}const os=[0,1,2,3,4,5,6].sort(()=>Math.random()-.5);S.pl.forEach((p,i)=>{p.og=os[i%7];p.tr=rnd(TRAIT.length);const O=ORIG[p.og];p.m=O[1];for(const e of [O[2],TRAIT[p.tr][3]]){p.h+=e.h||0;p.g+=e.g||0;p.cm+=e.cm||0}LIFE[p.c]={e:[[12,`${O[0]}に生まれ、${TRAIT[p.tr][0]}に育つ`],[12,'村上中等教育学校に入学']],s:[]};dirtyL.add(p.c);p.ir=0});S.ph='ent';S.tu=0;S.og=(S.og|0)+1;log('入学式！ルーレットで順番を決めよう');broadcast()}
   if(a.type==='kick'&&S.ph==='lobby'){S.pl=S.pl.filter(p=>p.c!==c);broadcast()}
@@ -1059,7 +1060,7 @@ function buildMap(){
     const h=9,sd=shade(f,-62),lo=c.map(p=>[p[0],p[1]+h]);let t='';for(let k=0;k<4;k++){const u=c[k],v=c[(k+1)%4];t+=poly([u,v,lo[(k+1)%4],lo[k]],sd,`stroke="${LN}" stroke-width="2" stroke-linejoin="round"`)}
     return t+poly(c,f,`stroke="${LN}" stroke-width="2" stroke-linejoin="round"`)};
   BOARD.forEach((t,i)=>{const [x,y]=PTS[i],ti=TI[t];let s;
-    if(/\d/.test(t))s=`${tile(i,20,23,'#0f172a')}${tile(i,16,18.5,'none','#fde047')}<path d="M${x} ${y}v-40" stroke="#2b1633" stroke-width="5"/><path d="M${x-52} ${y-80}H${x+62}L${x+52} ${y-40}H${x-62}Z" fill="#fff" stroke="#0f172a" stroke-width="3.500"/><path d="M${x-52} ${y-80}h14l-10 40h-14Z" fill="#ec4899"/><text x="${x+5}" y="${y-52}" text-anchor="middle" font-size="22" font-weight="900" fill="#0f172a">${ti[0]}</text>`;
+    if(/\d/.test(t))s=`${tile(i,20,23,'#0f172a')}${tile(i,16,18.5,'none','#fde047')}<path d="M${x} ${y}v-40" stroke="#2b1633" stroke-width="5"/><path d="M${x-52} ${y-80}H${x+62}L${x+52} ${y-40}H${x-62}Z" fill="#fff" stroke="#0f172a" stroke-width="3.500"/><path d="M${x-52} ${y-80}h14l-10 40h-14Z" fill="#ec4899"/><text x="${x+5}" y="${y-52}" text-anchor="middle" font-size="${Math.min(22,Math.floor(92/ti[0].length))}" font-weight="900" fill="#0f172a">${ti[0]}</text>`;
     else if(t==='E')s=`<path d="M${x+4} ${y}v-90" stroke="#2b1633" stroke-width="5"/><path d="M${x+6} ${y-90}h60l-14 17l14 17h-60z" fill="#ec4899"/><ellipse cx="${x}" cy="${y}" rx="34" ry="18" fill="#fde047" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="18" font-weight="900" fill="#2b1633">ゴール</text>`;
     else{const wh=/[QJWPNT]/.test(t),c=wh?'#ffffff':ti[1];s=tile(i,20,23,c)+tile(i,16,18.5,'none',wh?ti[1]:'#ffffffcc')+`<text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="900" fill="${wh?shade(ti[1],-60):ti[2]||'#2b1633'}">${ti[0]}</text>`}
     if(SLN.has(i)){const [a,b]=P(WP[i][0],WP[i][1]);s+=`<g transform="translate(${a} ${b-19})"><path d="M-13-9H15L11 9H-17Z" fill="#06b6d4" stroke="#0f172a" stroke-width="2"/><path d="M0-6L2-2 6-1.500 3 1.500 4 6 0 3.500-4 6-3 1.500-6-1.500-2-2Z" fill="#fde047" stroke="#0f172a" stroke-width=".8" transform="translate(-1 0)"/></g>`}
@@ -1068,7 +1069,7 @@ function buildMap(){
   g+=label(20,960,'村上中等')+label(1180,1300,'東京コース')+label(20,740,'新潟コース')+label(400,470,'恋の公園')+label(30,30,'住宅街')+label(1030,330,'海辺の町');
   g+=`<ellipse id="ring" rx="30" ry="16" fill="none" stroke="#ec4899" stroke-width="5" cx="-100" cy="-100"/><g id="pcs"></g><g id="fx"></g>`;
   svg.innerHTML=g;
-  $('zone').innerHTML=[['給料日','#ffb400'],['お金','#f2c200'],['買い物','#2bb3a3'],['出会い','#ff9ec0'],['恋・告白','#e0245e'],['ほのぼの','#7cc7ec'],['ブラック','#4a3b52'],['別れ','#6b5b7b'],['人生','#a98be6'],['学校行事','#2f5fb3'],['日常','#8fb8de'],['東京','#ff2e9a'],['新潟','#3aa36b']].map(z=>`<span style="--c:${z[1]}">${z[0]}</span>`).join('')+`<p style="flex-basis:100%;grid-column:1/-1;margin:8px 0 0">★の旗は<b>スロットライン</b>。通過した本数だけスロットを回せる（在学中14本・卒業後12本で全員同じ）。</p><p style="flex-basis:100%;grid-column:1/-1;margin:4px 0 0">ゴールは1着から順に幸せ+22・+14・+7。先に着いた人は、全員がそろうまで自分の番ごとに年金・配当+35万円と幸せ+3。</p>`;
+  $('zone').innerHTML=[['給料日','#ffb400'],['お金','#f2c200'],['買い物','#2bb3a3'],['出会い','#ff9ec0'],['恋・告白','#e0245e'],['ほのぼの','#7cc7ec'],['ブラック','#4a3b52'],['別れ','#6b5b7b'],['人生','#a98be6'],['学校行事','#2f5fb3'],['日常','#8fb8de'],['東京','#ff2e9a'],['新潟','#3aa36b']].map(z=>`<span style="--c:${z[1]}">${z[0]}</span>`).join('')+`<p style="flex-basis:100%;grid-column:1/-1;margin:8px 0 0">★の旗は<b>スロットライン</b>。通過した本数だけスロットを回せる（在学中14本・卒業後12本で全員同じ）。</p><p style="flex-basis:100%;grid-column:1/-1;margin:4px 0 0">学校の<b>全員ストップ</b>は6か所：10宿泊研修・スキー、20語学研修、31チャレンジウォーク・修了式、42オーストラリア研修、53六煌祭か学習合宿、63大学受験。部活はゲーム開始時に選びます。</p><p style="flex-basis:100%;grid-column:1/-1;margin:4px 0 0">ゴールは1着から順に幸せ+22・+14・+7。先に着いた人は、全員がそろうまで自分の番ごとに年金・配当+35万円と幸せ+3。</p>`;
   const w=$('mapw');const fz=()=>Math.min(w.clientWidth/W,w.clientHeight/H),near=()=>w.clientWidth<700?.5:.62;setZoom(near());
   let dr=null;w.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dr=[e.clientX,e.clientY,w.scrollLeft,w.scrollTop];w.classList.add('drag')});
   addEventListener('pointermove',e=>{if(dr){w.scrollLeft=dr[2]-(e.clientX-dr[0]);w.scrollTop=dr[3]-(e.clientY-dr[1])}});
@@ -1081,10 +1082,12 @@ function follow(i,smooth=true){const w=$('mapw'),p=PTS[i];if(!p||fit)return;w.sc
 function followCur(){if(!S||S.ph==='lobby'){follow(24,false);return}if(S.pl[S.tu])follow(disp[S.pl[S.tu].c]??S.pl[S.tu].p)}
 function pieceXY(i,pos){const same=S.pl.filter(q=>(disp[q.c]??q.p)===pos);const k=same.indexOf(S.pl[i]),n=same.length;const [x,y]=PTS[pos];return [x+(n>1?(k-(n-1)/2)*22:0),y+(n>1?(k%2?6:-2):0)]}
 const STOPS=[IX1],AGE=new Array(BOARD.length).fill(12);
-{const SA={S:12,6:12,8:12,9:13,7:14,1:17,2:22,3:30,4:38,5:65,E:85};const fill=seq=>{let a=0;for(let k=1;k<seq.length;k++){const t=BOARD[seq[k]];if(SA[t]!==undefined){const A0=SA[BOARD[seq[a]]],A1=SA[t];for(let j=a;j<=k;j++)AGE[seq[j]]=Math.round(A0+(A1-A0)*(j-a)/(k-a));a=k}}};
+{const SA={S:12,8:12,9:13,7:14,6:15,10:16,1:17,2:22,3:30,4:38,5:65,E:85};const fill=seq=>{let a=0;for(let k=1;k<seq.length;k++){const t=BOARD[seq[k]];if(SA[t]!==undefined){const A0=SA[BOARD[seq[a]]],A1=SA[t];for(let j=a;j<=k;j++)AGE[seq[j]]=Math.round(A0+(A1-A0)*(j-a)/(k-a));a=k}}};
  const r=s=>{const q=[];let i=0;q.push(0);while(i!==BOARD.length-1){i=nx(i,{ct:s});q.push(i)}return q};fill(r(1));fill(r(2))}
 function age(pos,p){return (AGE[pos]??85)+(p?p.rn|0:0)}
-function grd(pos){return SEGOF(pos)==='A'?Math.min(5,1+Math.floor(5*pos/IX1)):6}
+// 学年は強制ストップで区切る（行事マスまでがその学年）
+const GST=SEG.A.map((t,i)=>/\d/.test(t)?i:-1).filter(i=>i>=0);
+function grd(pos){const g=GST.findIndex(i=>pos<=i);return g<0?6:g+1}
 function grade(p,pos){const a=age(pos);if(p.rn&&p.un<0&&p.j<0&&BOARD[pos]==='1')return `浪人${p.rn}年目`;if(p.j>=0||a>18)return '';const g=grd(pos);return `村上中等${g}年次・${g<=3?'前期':'後期'}課程`}
 function place(pos){const sg=SEGOF(pos);if(sg==='A')return '村上中等';if(sg==='T')return '東京';if(sg==='N')return '新潟';const [x,y]=WP[pos]||[0,0];return y>=450?'恋の公園':(x<980?'住宅街':'海辺の町')}
 function drawTokens(){
