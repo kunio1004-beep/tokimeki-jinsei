@@ -328,6 +328,97 @@ img.bst{height:100%}
 @media(max-width:820px){#rivals{flex-direction:column;gap:6px}#rivals .rv:not(.lgb),#rivals:has(.rv:nth-child(5)) .rv:not(.lgb){flex:none;width:100%}#rivals .lgb{align-self:flex-end}}
 #roomInfo .snd,#roomInfo .sec{white-space:nowrap;line-height:1.25;overflow:visible}#roomInfo .snd>span{display:block}#roomInfo .snd.fst{--f:#fde047;--e:#0f172a;color:#0f172a;opacity:1}#roomInfo .snd.fst[aria-pressed=false]{--f:#0f172a;--e:#0f172a;color:#a5f3fc;opacity:1}
 @media(min-width:821px) and (max-width:1180px){#roomInfo{flex-wrap:nowrap;gap:4px}#roomInfo .snd,#roomInfo .sec{padding-inline:9px;font-size:13px}#roomInfo .hl,#roomInfo .dot{display:none}#prog{min-width:0}}
+/* ===== スマホ横画面（JSが :root に ls / rot を付け、上の820px以下の指定を土台として強制する） ===== */
+#rotHint{position:fixed;inset:0;z-index:50;display:grid;place-items:center;pointer-events:none}
+#rotHint>div{pointer-events:auto;transform:rotate(-90deg);background:#0f172a;color:#fff;border:3px solid var(--sun);box-shadow:6px 6px 0 var(--cy);padding:16px 22px;text-align:center;font-weight:800;font-size:17px;display:grid;gap:10px;justify-items:center}
+#rotHint svg{width:54px;height:54px;color:var(--sun);animation:rotp 1.6s ease-in-out infinite}@keyframes rotp{0%,25%{transform:none}65%,100%{transform:rotate(90deg)}}
+#rotBtn{display:none!important}:root.phone:not(.land) #rotBtn{display:flex!important}
+:root.ls,:root.ls body{overflow:hidden;overscroll-behavior:none}
+:root.ls body{height:var(--H);min-height:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root.rot{height:100%}
+:root.rot body{position:fixed;left:0;top:0;width:var(--W);transform-origin:0 0;transform:translateX(var(--H)) rotate(90deg)}
+:root.ls header{padding:5px 8px 2px}
+:root.ls .hd{display:flex;flex-wrap:nowrap;gap:8px;align-items:center}
+:root.ls h1.logo{display:none}
+:root.ls #prog{display:flex;flex:1 1 0;min-width:0;max-width:none;gap:10px;align-items:center;order:0}
+:root.ls #prog>div:first-child{margin:0 0 0 4px;flex:none;gap:6px}:root.ls #prog .age{font-size:15px;padding:0 9px}:root.ls #prog .gr6,:root.ls #prog .nmx{font-size:12px;padding-block:1px}
+:root.ls .tlb{flex:1 1 0;min-width:0;padding:4px 16px;gap:14px;margin-right:6px}:root.ls .tlb small{font-size:12px}
+:root.ls #roomInfo{flex:none;margin-left:auto;gap:2px;overflow:visible}
+:root.ls #roomInfo .snd,:root.ls #roomInfo .sec{min-height:34px;min-width:40px;padding:2px 8px;font-size:12px;--s:none}
+:root.ls #roomInfo .snd svg{width:19px;height:19px}:root.ls #roomInfo .snd:has(svg){font-size:0}:root.ls #roomInfo .snd:has(svg) span{display:none}
+:root.lsn .tlb{display:none}:root.lsn:has(#quitBtn) #prog .gr6,:root.lsn:has(#quitBtn) #prog .nmx{overflow:hidden;text-overflow:ellipsis;max-width:120px}
+:root.ls main,:root.ls main:has(#act .opts){min-height:0;padding:6px 10px 8px 8px;gap:7px 12px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"story map" "story book" "story rivals"}
+:root.ls main:has(#act .opts){grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+:root.ls #left{min-height:0;overflow:auto;gap:4px;scrollbar-width:none;overscroll-behavior:contain}
+:root.ls #theater{flex:1 0 auto;padding:3px}:root.ls #scene{flex:1 1 70px;height:auto;min-height:70px}
+:root.ls .who{height:min(100%,230px)}
+:root.ls #story{margin:-20px 8px 6px 8px;padding:13px 16px 8px 18px;grid-template-columns:minmax(0,1fr) auto}
+:root.ls #story .big{font-size:17px;margin-bottom:2px}:root.ls #story p{font-size:13.5px;line-height:1.45}:root.ls .fact{margin-top:3px;font-size:12px}
+:root.ls #story .pills{grid-column:2;grid-row:1/6;flex-direction:column;margin:0 -8px 0 0;gap:4px}:root.ls .pill{font-size:13px;padding:1px 10px}
+:root.ls .plate{font-size:12px!important}
+:root.ls #act{padding:0 8px 2px;position:relative}:root.ls #act h2{font-size:15px;margin:0 0 3px}:root.ls #act p{font-size:13px;margin:0 0 4px;line-height:1.4}
+:root.ls #act .spin:not(.ent){min-height:46px;font-size:18px;padding:4px 18px}
+:root.ls .opts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px 8px;margin-top:2px;padding:0 4px 4px 0!important}
+:root.ls .opts .opt{padding:5px 20px;min-height:44px;gap:3px}:root.ls .opts .opt b{font-size:14.5px;line-height:1.25}:root.ls .tgs i{font-size:12px;padding:1px 6px}
+:root.ls .opts:not(.unis)>.opt:last-child:nth-child(odd){grid-column:1/-1}
+:root.ls .opts.unis{grid-template-columns:minmax(0,1fr)!important;gap:3px;margin-bottom:4px}:root.ls .opts.unis .uc{padding:2px 10px;font-size:14px}
+:root.ls #act .row{margin-top:3px;gap:6px}:root.ls #act .row button{min-height:40px;padding:3px 14px;font-size:13px}
+:root.ls #act .wait{gap:3px;margin:3px 0;font-size:14px}:root.ls #act .wait .ent{min-height:40px;padding:4px 14px}
+:root.ls #sayBox{padding:5px 10px}:root.ls #sayBox h3{font-size:13px;margin-bottom:3px}
+:root.ls .rib{font-size:12px;padding:2px 22px 3px 11px}:root.ls .zb{right:6px;bottom:6px}:root.ls .zb button{min-height:36px}
+:root.ls #boardWrap .stage{inset:2px;border-width:3px}
+:root.ls #book,:root.ls #book[data-era]{padding:6px 9px;cursor:pointer;box-shadow:4px 4px 0 var(--cy)}:root.ls #book .rib,:root.ls #book .bkb,:root.ls #book .sal{display:none}
+:root.ls .bkg{grid-template-columns:minmax(0,1fr);gap:4px}:root.ls .bkg>div:first-child{display:flex;align-items:center;gap:8px;justify-content:space-between}
+:root.ls .pt{flex:1;gap:7px}:root.ls .pf{width:34px;height:36px;border-width:2px;box-shadow:none}:root.ls .pr{width:32px;height:32px;border-width:2px}
+:root.ls .bkt{line-height:1.2}:root.ls .bkt .nm{font-size:14px}:root.ls .bkt>span{font-size:11.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+:root.ls .mnr{margin:0;font-size:15px;flex:none}
+:root.ls #book .ggs{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 9px;border:0;padding:0}:root.ls #book .gg{font-size:12px}:root.ls #book .gg b{font-size:13px}:root.ls #book .gg i{height:6px}
+:root.ls .sm{margin-top:5px;gap:2px}:root.ls .sm button{min-height:36px;font-size:12px;padding:1px 4px}
+:root.ls #rivals,:root.ls #rivals:has(.rv:nth-child(5)){flex-direction:row;flex-wrap:nowrap;gap:2px;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain}
+:root.ls #rivals .rv:not(.lgb),:root.ls #rivals:has(.rv:nth-child(5)) .rv:not(.lgb){flex:1 0 auto;width:auto;padding:2px 12px;min-height:36px;font-size:12px;gap:5px}
+:root.ls #rivals .rv .jb,:root.ls #rivals .rv .lvt{display:none}:root.ls #rivals .rv i{width:20px;height:20px}
+:root.ls #rivals .lgb{order:-1;min-height:36px;padding:2px 12px;font-size:12px;position:relative;box-shadow:none;align-self:auto}
+/* 重ねて出す画面 */
+:root.ls .ov{padding:8px 14px}
+:root.ls .lob{padding:14px 20px}:root.ls .lob:not(.wide){width:min(640px,100%)}:root.ls .lob h1{font-size:26px!important}:root.ls .lob .lead{margin:4px 0 8px;font-size:14px}:root.ls .lob .hearts{display:none}:root.ls .lob label{margin:6px 0 2px}:root.ls .lob .note{margin-top:6px}
+:root.ls .lob p{margin-block:6px}:root.ls #log{max-height:calc(var(--H) - 130px)}
+:root.ls #wheelBox{display:grid;grid-template-columns:auto 150px;gap:0 20px;align-items:center}:root.ls #wwho{align-self:end}:root.ls #wheel{width:auto;height:min(270px,calc(var(--H) - 30px));grid-column:1;grid-row:1/3}:root.ls #wnum{align-self:start;font-size:84px;height:90px}
+:root.ls #slotBox{display:grid;grid-template-columns:auto minmax(200px,270px);gap:4px 18px;align-items:center}:root.ls #swho{grid-column:1/-1;margin:0}:root.ls #sq6{width:min(330px,calc(var(--W)*.5));grid-column:1}:root.ls #sq6 div{padding:8px 2px}:root.ls #reels{grid-column:1}:root.ls #sres{grid-column:2;margin:0}
+:root.ls #exBox{display:grid;grid-template-columns:300px 230px;gap:0 24px;align-items:center}:root.ls #exwho,:root.ls #exUni{grid-column:1/-1;margin:0}:root.ls #exUni{font-size:22px}:root.ls #exPct,:root.ls #exFire,:root.ls #exScore,:root.ls #exBar{grid-column:1}:root.ls #exNum{font-size:56px}:root.ls #exStamp{grid-column:2;grid-row:3/5}:root.ls #exList{grid-column:2;grid-row:5/7}:root.ls #exPct{margin:0}
+:root.ls #trBox{width:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;max-width:560px}:root.ls #trTitle{width:100%}:root.ls #trChar{height:min(230px,calc(var(--H) - 90px));width:auto;margin:0}:root.ls #trTxt{flex:0 1 300px;font-size:19px}
+:root.ls #gfBox{width:auto;display:flex;align-items:center;gap:36px}:root.ls #gfGirl{height:min(280px,calc(var(--H) - 40px));width:auto;margin:0}:root.ls #gfTxt{max-width:240px}:root.ls #gfBub{right:0}
+:root.ls #bzBox{width:min(560px,100%)}:root.ls #bzBox h2{font-size:18px;margin-bottom:6px}:root.ls #bzBox h2 br{display:none}:root.ls #bzBox ol{gap:4px}:root.ls #bzBox li{padding:4px 12px}
+:root.ls .alb{width:100%;height:calc(var(--H) - 16px);min-height:0;max-height:none;aspect-ratio:auto;border-width:5px}:root.ls .albc{bottom:0;left:22%;height:88%}:root.ls .albt{inset:0 0 0 auto;width:58%;min-height:0;overflow:auto;border-top:0;border-left:4px solid var(--cy);padding:12px 18px;display:flex;flex-direction:column;justify-content:center}:root.ls .albt>*{flex:none}:root.ls .albt h1{font-size:22px}:root.ls .albt p{font-size:15px}
+:root.ls #cut .bnd{height:calc(var(--H)*.5);margin-top:calc(var(--H)*-.25);gap:20px}:root.ls #cut .tx{font-size:38px}:root.ls #cut .tx small{font-size:14px}
+:root.ls #toast{bottom:14px;max-width:80%}
+:root.ls body{background:radial-gradient(#94a3b855 2.4px,transparent 2.9px) 0 0/13px 13px,linear-gradient(120deg,#f6f9fb,#e9f2f6)}
+:root.lsn:has(#quitBtn) #prog .gr6,:root.lsn:has(#quitBtn) #prog .nmx{display:none}
+:root.ls .bkt .nm,:root.ls .bkt .kp{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}:root.ls .bkt .kp{white-space:nowrap}:root.ls .bkt .kp wbr{display:none}
+:root.ls #book .gg span{font-size:11px}:root.lsn #book .ggs,:root.ls main:has(#act .opts) #book .ggs{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 12px}
+:root.ls #act .wait small{font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}:root.ls #act .wait b{flex:none}:root.ls #act .wait .ent{white-space:nowrap;flex:none;margin-left:auto}
+/* 選ぶ場面は絵をたたみ、選択肢を広く見せる */
+:root.ls main:has(#act .opts){grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+:root.ls main:has(#act .opts) #scene,:root.ls main:has(#act .opts) .sm,:root.ls main:has(#act .opts) .fact{display:none}
+:root.ls main:has(#act .opts) #theater{flex:none;background:none;padding:0}:root.ls main:has(#act .opts) #story{margin:14px 8px 5px 6px;padding:11px 16px 5px 18px}:root.ls main:has(#act .opts) #story::after{content:none}
+:root.ls main:has(#act .opts) #story .pills{flex-direction:row;flex-wrap:wrap;max-width:200px;align-self:center}
+:root.ls #act:has(.opts:not(.unis)) h2{min-height:32px;padding-right:104px;display:flex;align-items:center;line-height:1.2}
+:root.ls #act .opts~.row{position:absolute;right:10px;top:-3px;margin:0}:root.ls #act .opts~.row button{min-height:36px}:root.ls #act .opts~.row .om{display:none}
+:root.ls .opts:not(.unis):has(>.opt:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))!important}:root.ls .opts:has(>.opt:nth-child(5))>.opt:last-child:nth-child(odd){grid-column:auto}
+:root.ls .opts:has(>.opt:nth-child(5)) .opt{padding-inline:12px}
+:root.ls #story,:root.ls main:has(#act .opts) #story{grid-template-columns:minmax(0,1fr)}
+:root.ls #story .pills,:root.ls main:has(#act .opts) #story .pills{grid-column:1;grid-row:auto;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;max-width:none;margin:4px 0 0;gap:4px 7px}
+:root.ls main:has(#act .opts) .pf,:root.ls main:has(#act .opts) .kp,:root.ls main:has(#act .opts) .prw{display:none}
+/* 主ボタンは説明が長くても常に見える */
+:root.ls #act:has(>.spin){position:sticky;bottom:0;z-index:4;background:#eef4f8;overflow:visible}
+/* 「今の生き方」は自分の番だけ、ルーレットのボタンの下に出す */
+:root.ls main{position:relative}:root.ls #book,:root.ls #book[data-era]{position:static}:root.ls .sm:has(button:disabled){display:none}
+:root.ls .sm{position:absolute;left:12px;bottom:8px;width:calc((100% - 30px)*.545 - 14px);margin:0}
+:root.ls main:has(.sm button:not(:disabled)):not(:has(#act .opts)) #left{margin-bottom:40px}
+:root.lsh #book .gg i{display:none}
+:root.lsn main:has(#act .opts) .mnr{font-size:13px;padding:2px 10px}:root.lsn main:has(#act .opts) .mnr em{display:none}
+:root.ls.more main:has(#act .opts)::after{content:"▼ 下にもあります";position:absolute;left:calc((100% - 30px)/3);transform:translateX(-50%);bottom:6px;z-index:5;pointer-events:none;background:var(--sun);color:#0f172a;border:2px solid #0f172a;font-weight:800;font-size:12px;padding:1px 12px;white-space:nowrap}
+:root.rot body,:root.rot body *{touch-action:none}
+:root.phone:not(.ls) .hd:has(#cpBtn) h1.logo{display:none}:root.phone:not(.ls) .hd:has(#cpBtn){grid-template-areas:"room room" "ages ages" "line line"}
 </style></head><body>
 <header><div class="hd"><h1 class="logo">ときめき<b>人生ロード</b></h1><div id="prog" hidden></div><div id="roomInfo"></div></div></header>
 <main>
@@ -1274,7 +1365,7 @@ function drawAction(){
     ${S.pl.length<6?`<div class="row"><input id="addNm" maxlength="8" placeholder="この端末でもう1人"><button class="ghost" id="addBtn">追加</button></div>`:''}
     ${isHost?`<div class="row"><button class="pri" id="startBtn" ${S.pl.length?'':'disabled'}>ゲーム開始</button></div>`:''}${me?'':denied?`<p class="note" style="color:#d32f2f;font-weight:700">${DENY}</p>`:'<p class="note">参加登録中…</p>'}`;
     A.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>act({type:'kick',cid:b.dataset.kick}));
-    const ab=$('addBtn');if(ab)ab.onclick=()=>{const n=$('addNm').value.trim();if(!n)return;const a={type:'join',cid:cid+'~'+Math.random().toString(36).slice(2,6),name:n,code};if(isHost)hostAct(a,true);else if(R)R.emit('act',a).catch(()=>{});$('addNm').value=''};
+    const ab=$('addBtn');if(ab)ab.onclick=()=>{const n=$('addNm').value.trim();if(!n)return;const a={type:'join',cid:cid+'~'+Math.random().toString(36).slice(2,6),name:n,code};if(isHost)hostAct(a,true);else if(R)R.emit('act',a).catch(()=>{});const an=$('addNm');if(an)an.value=''};
     const sb=$('startBtn');if(sb)sb.onclick=()=>act({type:'start'});return}
   if(S.ph==='end'&&!anim){A.innerHTML=`<div class="row"><button class="pri" id="resBtn">順位を見る</button><button class="ghost" id="recBtn">人生の記録カード</button>${isHost?'<button class="ghost" id="againBtn">もう一度遊ぶ</button>':''}</div>`;$('resBtn').onclick=()=>showEnd();$('recBtn').onclick=records;const ag=$('againBtn');if(ag)ag.onclick=()=>{$('endOv').hidden=true;act({type:'again'})};return}
   const cur=S.pl[S.tu];if(!cur){A.innerHTML='';return}
@@ -1282,7 +1373,7 @@ function drawAction(){
   if(anim){const ap=animP||cur;A.innerHTML=capOpen?'<button class="spin" id="nextBtn">つぎへ</button>':`<h2>${esc(ap.n)}の番</h2><p>${hopping?'ルーレット中…':'結果を見ています…'}</p>`;if(capOpen)$('nextBtn').onclick=()=>capClose&&capClose();return}
   if(S.pd){const p=S.pl[S.pd.i];if(p&&mine(p.c)){const pk=S.pd.k==='pick',sl=S.pd.k==='slot';if(S.pd.k==='promo')A.innerHTML=`<h2>${esc(p.n)}：${esc(S.pd.x)}</h2><p>${isV(p)?`いまの会社：<b>${esc(VENT[p.rk|0])}</b>。ルーレット${growB(p)?'＋'+growB(p):''}が${growN(p,1)}以上で会社が大きくなり、給料の単価が+46万円。`:`いま：<b>${esc(rkN(p)[p.rk|0])}</b>${p.s?`・給料 <b>${p.s}万円</b>`:''}。昇進審査はルーレット＋${isR(p)?growB(p):promoB(p)}が<b>${isR(p)?growN(p,1):4+(p.rk|0)}以上</b>で昇進・給料+12%。1が出ると-5%。`}</p><div class="opts">${S.pd.o.map((o,k)=>optHtml(o,k,busyAct)).join('')}</div>`;else if(S.pd.k==='apply')A.innerHTML=`<h2>${esc(p.n)}：エントリーした${S.pd.o.length}社</h2><p>就活力 <b>${jpow(p)}</b>${p.un>=0?`（${esc(UNIS[p.un][0])}卒＋偏差値＋コミュ力）`:'（高卒・偏差値＋コミュ力）'}。内定ラインを超えれば内定です。</p><div class="opts unis">${S.pd.o.map(j=>`<div class="uc">${jobLabel(p,j)}</div>`).join('')}</div><button class="spin" data-k="0" ${busyAct?'disabled':''}>選考を受ける！</button>`;else if(pk)A.innerHTML=`<h2>${esc(p.n)}：受験する3校</h2><p>偏差値 <b>${mydev(p)}</b>（${p.u===2?'理系':'文系'}）で受けられる大学です。合格率は河合塾の偏差値を参考にした目安。</p><div class="opts unis">${S.pd.o.map(i=>`<div class="uc">${uniLabel(p,i)}</div>`).join('')}</div><button class="spin" data-k="0" ${busyAct?'disabled':''}>3校を受験する！</button>`;else 
       if(sl)A.innerHTML=`<h2>${esc(p.n)}：${esc(S.pd.x)}</h2><p>${p.j>=0?'実績・コミュ力・副業・幸せ・愛情・投資の6マス。64歳まで回せる':'学力3マス・コミュ力3マス'}。赤・金・虹マスでRUSH！ 偏差値 <b>${mydev(p)}</b>／コミュ力 <b>${p.cm|0}</b></p><button class="spin" data-k="0" ${busyAct?'disabled':''}>回す！</button>`;
-      else A.innerHTML=`<h2>${esc(p.n)}：${esc(S.pd.x)}</h2>${pk?`<p>偏差値 <b>${mydev(p)}</b>（${p.u===2?'理系':'文系'}）。${S.pd.xp.length?'受ける大学：'+S.pd.xp.map(i=>esc(UNIS[i][0])).join('・'):'合格率は河合塾の偏差値を参考にした目安です'}</p>`:''}${S.pd.k==='date'?`<p class="hnt">${hintOf(p.t)}</p>`:''}${/^(propose|marry|confess)$/.test(S.pd.k)?`<p class="hnt">${pskH(p.t)}</p>`:S.pd.k==='switch'?`<p class="hnt">${pskH(S.pd.nt)}</p>`:''}<div class="opts${pk?' unis':''}">${S.pd.o.map((o,k)=>optHtml(String(o),k,busyAct)).join('')}</div><div class="row"><button class="ghost" data-k="${rnd(S.pd.o.length)}" ${busyAct?'disabled':''}>おまかせ（運命に任せる）</button></div>`;
+      else A.innerHTML=`<h2>${esc(p.n)}：${esc(S.pd.x)}</h2>${pk?`<p>偏差値 <b>${mydev(p)}</b>（${p.u===2?'理系':'文系'}）。${S.pd.xp.length?'受ける大学：'+S.pd.xp.map(i=>esc(UNIS[i][0])).join('・'):'合格率は河合塾の偏差値を参考にした目安です'}</p>`:''}${S.pd.k==='date'?`<p class="hnt">${hintOf(p.t)}</p>`:''}${/^(propose|marry|confess)$/.test(S.pd.k)?`<p class="hnt">${pskH(p.t)}</p>`:S.pd.k==='switch'?`<p class="hnt">${pskH(S.pd.nt)}</p>`:''}<div class="opts${pk?' unis':''}">${S.pd.o.map((o,k)=>optHtml(String(o),k,busyAct)).join('')}</div><div class="row"><button class="ghost" data-k="${rnd(S.pd.o.length)}" ${busyAct?'disabled':''}>おまかせ<span class="om">（運命に任せる）</span></button></div>`;
       A.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>act({type:'choose',cid:p.c,k:+b.dataset.k,v:S.v}))}
     else A.innerHTML=`<h2>${esc(p?p.n:'')}が考え中…</h2><p>${esc(S.pd.x)}</p>${S.pd.o.every(o=>typeof o==='string')?`<div class="opts">${S.pd.o.map((o,k)=>optHtml(o,k,1)).join('')}</div>`:''}`;return}
   const sy=sayer();if(sy){A.innerHTML=`<h2>${esc(sy.n)}がひとことを書いています</h2><p>${mine(sy.c)?'下の欄で「残す」か「おまかせ」を押すと、次の番に進みます。':'書き終わると次の番に進みます。'}</p>`;return}
@@ -1290,8 +1381,8 @@ function drawAction(){
   else A.innerHTML=`<h2>${esc(cur.n)}の番</h2><p>${esc(cur.n)}がルーレットを回すのを待っています。${!isHost&&!hostHere&&R?'（ホストが部屋にいないようです）':''}</p>`}
 function jobLabel(p,j){const pc=jpct(p,j);return `<b>${esc(JOBS[j][0])}</b> <small>${payTx(j)}・ライン${jline(j)}</small><span class="pct" style="background:${pc>=80?'#ec4899':pc>=50?'#ff8a50':pc>=20?'#e0a800':'#8a7f93'}">内定率 ${pc}%</span>`}
 function uniLabel(p,i){const u=UNIS[i],pc=upct(p,i);return `<b>${esc(u[0])}</b> <small>${u[2]===1?'東京':'新潟'}・偏差値${udev(p,i)}</small><span class="pct" style="background:${pc>=80?'#ec4899':pc>=50?'#ff8a50':pc>=20?'#e0a800':'#8a7f93'}">合格率 ${pc}%</span>`}
-const fastB=()=>`<button class="snd fst" id="fastBtn" aria-pressed="${FAST}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5l9 7-9 7zM12 5l9 7-9 7z"/></svg><span><span class="hl">倍速 </span>${FAST?'ON':'OFF'}</span></button>`;
-function sndBtns(){$('fastBtn').onclick=()=>{FAST=!FAST;try{localStorage.setItem('tjr-fast',FAST?'1':'0')}catch(e){}renderHead()};$('lgdBtn').onclick=()=>$('lgOv').hidden=false;$('bgmBtn').onclick=()=>{SND.bgm=!SND.bgm;try{localStorage.setItem('tjr-bgm',SND.bgm?'1':'0')}catch(e){}renderHead()};$('seBtn').onclick=()=>{SND.se=!SND.se;try{localStorage.setItem('tjr-se',SND.se?'1':'0')}catch(e){}renderHead()}}
+const fastB=()=>`<button class="snd fst" id="fastBtn" aria-pressed="${FAST}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5l9 7-9 7zM12 5l9 7-9 7z"/></svg><span><span class="hl">倍速 </span>${FAST?'ON':'OFF'}</span></button><button class="snd" id="rotBtn" aria-label="${ROT?'縦画面にする':'横画面にする'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M8 5q4-3 8 0M16 2v3h-3"/></svg><span>${ROT?'縦画面':'横画面'}</span></button>`;
+function sndBtns(){$('rotBtn').onclick=()=>setRot(!ROT);$('fastBtn').onclick=()=>{FAST=!FAST;try{localStorage.setItem('tjr-fast',FAST?'1':'0')}catch(e){}renderHead()};$('lgdBtn').onclick=()=>$('lgOv').hidden=false;$('bgmBtn').onclick=()=>{SND.bgm=!SND.bgm;try{localStorage.setItem('tjr-bgm',SND.bgm?'1':'0')}catch(e){}renderHead()};$('seBtn').onclick=()=>{SND.se=!SND.se;try{localStorage.setItem('tjr-se',SND.se?'1':'0')}catch(e){}renderHead()}}
 let quitArm=0;
 function renderHead(){
   if(typeof SND!=='undefined')SND.want=themeOf();
@@ -1301,7 +1392,7 @@ function renderHead(){
   sndBtns();const qb=$('quitBtn');if(qb)qb.onclick=()=>{if(Date.now()-quitArm<4000){quitArm=0;act({type:'quit'})}else{quitArm=Date.now();renderHead();setTimeout(renderHead,4100)}};$('cpBtn').onclick=e=>{const t=link||code;navigator.clipboard.writeText(t).then(()=>{e.target.textContent='コピーしました'},()=>{e.target.textContent=t})}}
 function drawLog(){drawSay();showOrigins();$('log').innerHTML=S?S.lg.map(l=>`<li>${esc(l)}</li>`).join(''):''}
 const KQ=['sp','sl','ex','tr','pr','gf','ev','bz'],pend=()=>!!S&&KQ.some(k=>S[k]&&S[k].q!==shown[k]);
-function render(){renderHead();drawTokens();drawTheater();drawPlayers();drawAction();drawLog();if(S&&S.ph==='end'&&!anim&&!endShown&&!pend()){endShown=true;review()}if(S&&S.ph!=='end')endShown=false}
+function render(){layout();renderHead();drawTokens();drawTheater();drawPlayers();drawAction();drawLog();if(S&&S.ph==='end'&&!anim&&!endShown&&!pend()){endShown=true;review()}if(S&&S.ph!=='end')endShown=false}
 let endShown=false,animP=null,reviewing=false;
 let lastKey='';function remember(){const k=S.ph==='end'?'':code+S.ph;if(k===lastKey)return;lastKey=k;try{if(k)localStorage.setItem('tjr-last',JSON.stringify({code,name:myName(),host:isHost?1:0,ph:S.ph}));else localStorage.removeItem('tjr-last')}catch(e){}}
 function onState(ns){const first=!S||S.h!==ns.h;S=ns;remember();if(first){shown.sp=S.sp?S.sp.q:0;shown.ev=S.ev?S.ev.q:0;shown.sl=S.sl?S.sl.q:0;shown.yo=S.yo?S.yo[0]:0;shown.ex=S.ex?S.ex.q:0;shown.gf=S.gf?S.gf.q:0;shown.pr=S.pr?S.pr.q:0;shown.tr=S.tr?S.tr.q:0;shown.bz=S.bz?S.bz.q:0;S.pl.forEach(p=>disp[p.c]=p.p);thKey='';thE=null}if(anim||!pend())render();runAnims()}
@@ -1749,6 +1840,32 @@ function cardSe(e){const d=e.d||[0,0,0,0],s=(e.t||'')+(e.x||'');
   if(d[0]>0)setTimeout(()=>se('coin'),120);else if(d[0]<0)setTimeout(()=>se('lose'),120)}
 const themeOf=()=>{if(!S||S.ph==='lobby')return 'lobby';if(S.ph==='end'&&!anim)return reviewing?'memory':'end';const p=mainP();if(!p)return 'lobby';return {'村上中等':'school','東京':'biz','新潟':'nii','恋の公園':'park','住宅街':'home','海辺の町':'sea'}[place(disp[p.c]??p.p)]};
 let turnKey='';
+/* ---------- スマホの横画面 ----------
+   スマホを判別し、横持ちなら横画面用の配置(ls)にする。縦持ちのままでも、ゲームが始まったら画面ごと90度回して横画面で見せる(rot)。
+   iPhoneのブラウザは向きを固定できないため、向きの固定機能は使わない。文字入力中だけは、縦に出るキーボードに合わせて縦に戻す。 */
+const PHONE=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600;
+let ROT=true,typing=false,lyKey='',lyW=0,lyLand=false,hinted=false;try{ROT=localStorage.getItem('tjr-rot')!=='0'}catch(e){}
+const MQS=[];for(const s of document.styleSheets){let R;try{R=s.cssRules}catch(e){continue}for(const r of R)if(r.media&&/(min|max)-width/.test(r.media.mediaText))MQS.push([r.media,r.media.mediaText,/min-width/.test(r.media.mediaText)?'not all':'all'])}
+function setRot(v){ROT=v;try{localStorage.setItem('tjr-rot',v?'1':'0')}catch(e){}layout();renderHead()}
+function layout(){if(!PHONE)return;const D=document.documentElement,w=innerWidth,h=innerHeight;
+  if(!(typing&&w===lyW))lyLand=w>h;lyW=w; // Androidのキーボードで高さが縮んでも横持ちと見なさない
+  const rot=!lyLand&&ROT&&!typing&&!!S&&S.ph!=='lobby',ls=lyLand||rot,W=rot?h:w,H=rot?w:h,k=[ls,rot,lyLand,W,H].join();if(k===lyKey)return;const was=D.classList.contains('ls');lyKey=k;
+  D.classList.add('phone');D.classList.toggle('land',lyLand);D.classList.toggle('ls',ls);D.classList.toggle('rot',rot);D.classList.toggle('lsn',ls&&W<720);D.classList.toggle('lsh',ls&&H<350);D.style.setProperty('--W',W+'px');D.style.setProperty('--H',H+'px');
+  if(was!==ls)MQS.forEach(([m,o,f])=>m.mediaText=ls?f:o);
+  if(!rot){const q=$('rotHint');if(q)q.remove()}else{scrollTo(0,0);if(!hinted){hinted=true;rotHint()}}}
+function rotHint(){const q=document.createElement('div');q.id='rotHint';q.innerHTML='<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18.5h2"/></svg><span>スマホを横にしてね</span><button class="ghost">縦画面のまま遊ぶ</button></div>';document.body.append(q);q.querySelector('button').onclick=()=>setRot(false);setTimeout(()=>q.remove(),6000)}
+if(PHONE){addEventListener('resize',layout);const ty=e=>/^(INPUT|TEXTAREA)$/.test(e.target.tagName)&&!/checkbox|radio/.test(e.target.type);addEventListener('focusin',e=>{if(ty(e)){typing=true;layout()}});addEventListener('focusout',e=>{if(ty(e))setTimeout(()=>{const a=document.activeElement;if(!a||a.tagName!=='INPUT'){typing=false;layout()}},150)});
+  $('book').addEventListener('click',e=>{const p=bookP();if(p&&document.documentElement.classList.contains('ls')&&!e.target.closest('button'))rivalCard(p.c)});
+  new MutationObserver(()=>{if(document.documentElement.classList.contains('ls'))$('left').scrollTop=0}).observe($('story'),{childList:true});
+  const L=$('left'),mo=()=>document.documentElement.classList.toggle('more',L.scrollHeight-L.clientHeight-L.scrollTop>14);L.addEventListener('scroll',mo,{passive:true});addEventListener('resize',()=>requestAnimationFrame(mo));new MutationObserver(()=>requestAnimationFrame(mo)).observe(L,{childList:true,subtree:true})}
+/* 画面を回している間は、ブラウザ任せだと横1列や縦1列のスクロールが効かないので、指の動きを画面の向きに直して自前で送る */
+if(PHONE){let t=null,raf=0;const rot=()=>document.documentElement.classList.contains('rot');
+  const box=(e,dx,dy)=>{for(;e&&e.nodeType===1&&e!==document.body;e=e.parentElement){const c=getComputedStyle(e),X=/auto|scroll/.test(c.overflowX)&&e.scrollWidth>e.clientWidth+1,Y=/auto|scroll/.test(c.overflowY)&&e.scrollHeight>e.clientHeight+1;if(X&&Y||(Math.abs(dx)>Math.abs(dy)?X:Y))return e}return null};
+  addEventListener('touchstart',e=>{cancelAnimationFrame(raf);t=rot()&&e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,at:e.timeStamp,el:null,vx:0,vy:0,on:false,tg:e.target}:null},{passive:true});
+  addEventListener('touchmove',e=>{if(!t||e.touches.length!==1)return;if(e.cancelable)e.preventDefault();const c=e.touches[0],dx=t.y-c.clientY,dy=c.clientX-t.x;if(!t.on){if(Math.hypot(dx,dy)<8)return;t.on=true;t.el=box(t.tg,dx,dy)}
+    const d=Math.max(8,e.timeStamp-t.at);t.vx=dx/d;t.vy=dy/d;t.x=c.clientX;t.y=c.clientY;t.at=e.timeStamp;if(t.el)t.el.scrollBy({left:dx,top:dy,behavior:'instant'})},{passive:false});
+  addEventListener('touchend',e=>{const q=t;t=null;if(!q||!q.el||e.timeStamp-q.at>60)return;let p=performance.now(),{vx,vy}=q;const go=n=>{const d=Math.min(40,Math.max(0,n-p));p=n;q.el.scrollBy({left:vx*d,top:vy*d,behavior:'instant'});const f=Math.pow(.996,d);vx*=f;vy*=f;if(Math.hypot(vx,vy)>.03)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)},{passive:true});
+  addEventListener('touchcancel',()=>{t=null},{passive:true})}
 /* ---------- boot ---------- */
 buildMap();buildWheel();document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button'))se('click')});
 try{$('nm').value=localStorage.getItem('tjr-name')||''}catch(e){}
